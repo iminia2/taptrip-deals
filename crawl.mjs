@@ -172,7 +172,14 @@ ok를 false로 하는 경우: 가격, 노선, 날짜, 왕복·편도, 여행지�
 원문에 없는 것을 짐작해서 탈락시키지 않습니다. why는 30자 이내로 적습니다.
 
 ${l.map((x, n) => `[${n}] 읽은 값: ${JSON.stringify({ type: x.type, title: x.title, route: x.route, trip: x.trip, dest: PLACES[x.dest] || '', price: x.price, usual: x.usual || undefined, start: x.travel_start, end: x.travel_end, airline: x.conditions })}\n원문: ${x.raw}`).join('\n\n')}`;
-const sig = x => `${x.key}|${x.seller}|${x.price}`;
+const sig = x => `${x.key}|${x.seller}|${x.price}|${x.travel_start}`;
+// 이번에 소넷이 볼 것: 아직 확인하지 않은 50% 이상 특가는 바로, 나머지는 하루 한 번 15개만 골라서
+export function toCheck(list, check, day) {
+  const done = new Set([...(check?.good || []), ...(check?.bad || [])]), hot = list.filter(x => x.off >= MIN_OFF && !done.has(sig(x))).slice(0, 25);
+  if (check?.day === day) return hot;
+  const rest = list.filter(x => !(x.off >= MIN_OFF)), step = Math.max(1, Math.floor(rest.length / 15));
+  return [...hot, ...rest.filter((_, i) => i % step === 0).slice(0, 15)];
+}
 
 export async function main(call = fetch, now = new Date(), key) {
   const day = today(now), mon = day.slice(0, 7), limit = Number(process.env.MONTHLY_LIMIT_USD || 99), st = read('state.json', { spend: {}, history: {} });
@@ -189,16 +196,17 @@ export async function main(call = fetch, now = new Date(), key) {
   const list = tidy(all, day).map(x => ({ ...x, ...rate(x, st.history, day) }));
   console.log(`정리 ${list.length}개, 여행지 연결 ${list.filter(x => x.dest).length}개`);
   if (!list.length) throw new Error('읽은 가격이 없음');
-  if (st.check?.day !== day) {
-    const hot = list.filter(x => x.off >= MIN_OFF), rest = list.filter(x => !hot.includes(x)), step = Math.max(1, Math.floor(rest.length / 15));
-    const l = [...hot.slice(0, 25), ...rest.filter((_, i) => i % step === 0).slice(0, 15)];
+  const l = toCheck(list, st.check, day);
+  if (l.length) {
     key ||= process.env.ANTHROPIC_FEDERATION_RULE_ID && process.env.ACTIONS_ID_TOKEN_REQUEST_URL ? keyless() : process.env.ANTHROPIC_API_KEY;
     if (key && (st.spend[mon] || 0) < limit) try {
       const r = await post(key, ask(l, day), V, [], 0, 0, call); st.spend[mon] = +((st.spend[mon] || 0) + r.cost).toFixed(4);
-      const res = r.data.checks.filter(c => l[c.n]);
-      st.check = { day, good: res.filter(c => c.ok).map(c => sig(l[c.n])), bad: res.filter(c => !c.ok).map(c => sig(l[c.n])) };
+      const res = r.data.checks.filter(c => l[c.n]), yes = new Set(res.filter(c => c.ok).map(c => c.n)), here = new Set(list.map(sig)), old = k => (st.check?.[k] || []).filter(x => here.has(x));
+      // 답이 빠진 것은 통과로 치지 않는다. 지난 판정은 그 상품이 같은 가격으로 남아 있는 동안 유지한다
+      const now2 = new Set(l.map(sig)), keep = k => old(k).filter(x => !now2.has(x));
+      st.check = { day, good: [...keep('good'), ...l.filter((_, n) => yes.has(n)).map(sig)], bad: [...keep('bad'), ...l.filter((_, n) => !yes.has(n)).map(sig)] };
       for (const c of res) if (!c.ok) console.log('소넷 탈락:', l[c.n].title, l[c.n].price, c.why);
-      console.log(`소넷 확인 ${res.length}개 중 통과 ${st.check.good.length}개, $${r.cost.toFixed(4)}`);
+      console.log(`소넷 확인 ${res.length}개 중 통과 ${yes.size}개, $${r.cost.toFixed(4)}`);
     } catch (e) { st.spend[mon] = +((st.spend[mon] || 0) + (e.cost || 0)).toFixed(4); console.log('소넷 확인 실패:', e.message); }
   }
   const good = new Set(st.check?.good || []), bad = new Set(st.check?.bad || []), fine = list.filter(x => !bad.has(sig(x)));

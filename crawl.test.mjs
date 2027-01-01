@@ -20,3 +20,12 @@ test('Travelpayouts: 같은 달 다른 출발일과 비교하고 짧은 여행�
   const { items, months } = tpRead([...Array.from({ length: 12 }, (_, i) => row(String(i + 1).padStart(2, '0'), 400000)), row('20', 150000), row('21', 50000, 1)], 'DAD', '2027-01-01');
   assert.equal(items.length, 1); assert.equal(items[0].price, 150000); assert.equal(items[0].usual, 400000); assert.equal(months[3], 400000); assert.match(items[0].url, /^https:\/\/www\.aviasales\.com\/search\/.*marker=834211$/);
 });
+
+import { toCheck } from './crawl.mjs';
+test('새 특가만 바로 확인하고, 확인한 것은 가격이 바뀔 때만 다시 본다', () => {
+  const x = (k, price, off) => ({ key:k, seller:'가', price, travel_start:'2027-03-01', off }), low = Array.from({ length: 40 }, (_, i) => x('l' + i, 1000 + i, 10));
+  const done = { day:'2027-01-01', good:['a|가|100|2027-03-01'], bad:['b|가|100|2027-03-01'] };
+  assert.equal(toCheck([x('a', 100, 60), x('b', 100, 60), ...low], done, '2027-01-01').length, 0);
+  assert.deepEqual(toCheck([x('a', 90, 64), x('c', 100, 50), ...low], done, '2027-01-01').map(y => y.key), ['a', 'c']);
+  assert.equal(toCheck([x('a', 100, 60), ...low], done, '2027-01-02').length, 15);
+});
