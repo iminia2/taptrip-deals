@@ -13,3 +13,10 @@ test('제목과 여행지', () => {
   assert.equal(shortTitle('[치앙마이/치앙라이] #백색사원 #도이수텝'), '치앙마이/치앙라이'); assert.equal(shortTitle('[노팁/노옵션] 다낭/호이안 4/5/6일'), '다낭/호이안 4/5/6일');
   assert.equal(destOf('', '푸꾸옥 패키지 빈펄사파리'), 'phuquoc');
 });
+
+import { tpRead } from './crawl.mjs';
+test('Travelpayouts: 같은 달 다른 출발일과 비교하고 짧은 여행은 뺀다', () => {
+  const row = (d, p, n = 4) => ({ origin:'SEL', destination:'DAD', price:p, airline:'VJ', departure_at:`2027-03-${d}T08:00:00+09:00`, return_at:`2027-03-${String(+d + n).padStart(2, '0')}T08:00:00+09:00`, transfers:0, return_transfers:0, link:'/search/SEL0103DAD05031?t=1' });
+  const { items, months } = tpRead([...Array.from({ length: 12 }, (_, i) => row(String(i + 1).padStart(2, '0'), 400000)), row('20', 150000), row('21', 50000, 1)], 'DAD', '2027-01-01');
+  assert.equal(items.length, 1); assert.equal(items[0].price, 150000); assert.equal(items[0].usual, 400000); assert.equal(months[3], 400000); assert.match(items[0].url, /^https:\/\/www\.aviasales\.com\/search\/.*marker=834211$/);
+});
