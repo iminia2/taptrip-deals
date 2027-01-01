@@ -1,0 +1,19 @@
+@font-face{font-family:'Bodoni Holic';src:url(fonts/BodoniHolic-Bold-sub.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--bg:#E4ECF6;--navy:#16325C;--ink:#13213A;--mut:#4A5973;--glow:#FFC27A}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.65 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+a{color:inherit}.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:700}header img{width:36px;height:36px;display:block}header a{text-decoration:none}
+.tk{background:var(--navy);color:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 380px;position:relative}
+.tk .l{padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.tk .r{border-left:3px dashed #5D769F;padding:48px 48px 0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.tk:before,.tk:after{content:'';position:absolute;right:366px;width:28px;height:28px;border-radius:50%;background:var(--bg)}.tk:before{top:-14px}.tk:after{bottom:-14px}
+h1{font-family:'Bodoni Holic','Pretendard Variable',sans-serif;font-weight:700;font-size:clamp(60px,9vw,104px);line-height:1.05;margin:0 0 20px;letter-spacing:-.01em;white-space:nowrap}h1 b{color:var(--glow);font-weight:700}
+.tk p{font-size:20px;margin:0 0 28px;color:#DCE5F2}.st{align-self:flex-start;background:#fff;color:var(--navy);border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px}
+.ph{width:100%;max-width:284px;height:auto;margin-bottom:-60px;border-radius:26px 26px 0 0;display:block;border:6px solid #0C2040;border-bottom:0}
+h2{font-size:28px;letter-spacing:-.02em;margin:72px 0 20px;line-height:1.35}
+ol{list-style:none;padding:0;margin:0}ol li{display:flex;gap:20px;padding:18px 4px;border-top:1px solid #C4D1E3;align-items:baseline}ol li:last-child{border-bottom:1px solid #C4D1E3}ol b{font:700 32px/1 'Bodoni Holic',serif;color:var(--navy);width:28px;flex:none}ol span{font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:72px}.two h2{margin-top:0}.two img{width:100%;height:auto;max-width:320px;border-radius:26px;border:6px solid var(--navy);display:block;margin:0 auto}
+footer{margin:80px 0 48px;padding-top:24px;border-top:1px solid #C4D1E3;font-size:15px;color:var(--mut)}footer p{margin:0 0 6px}
+.doc{background:#fff;border-radius:24px;padding:48px 56px;max-width:800px;margin:0 auto}.doc h1{font-family:inherit;font-size:32px;font-weight:800;white-space:normal;letter-spacing:-.03em;margin-bottom:8px}.doc h2{font-size:20px;margin:36px 0 8px}.doc p,.doc ul{margin:0 0 12px}.doc ul{padding-left:20px}.doc .d{color:var(--mut);font-size:15px}
+@media(max-width:800px){.tk{grid-template-columns:1fr}.tk .l{padding:44px 28px 40px}.tk .r{border-left:0;border-top:3px dashed #5D769F;padding:36px 28px 0}.tk:before{left:-14px;right:auto;top:auto;bottom:auto;display:none}.tk:after{display:none}.two{grid-template-columns:1fr;gap:32px}.doc{padding:32px 24px}h2{font-size:24px;margin-top:56px}}
