@@ -38,12 +38,13 @@ const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
 
 const str = { type: 'string' }, int = { type: 'integer' }, bool = { type: 'boolean' };
 const item = {
-  type: { type: 'string', enum: TYPES }, key: str, title: str, route: str, price: { type: 'number' }, currency: str, total_included: bool,
+  type: { type: 'string', enum: TYPES }, dest: str, trip: { type: 'string', enum: ['oneway', 'roundtrip', 'none'] }, nights: int, key: str, title: str, route: str, price: { type: 'number' }, currency: str, total_included: bool,
   usual_price: { type: 'number' }, usual_currency: str, usual_kind: { type: 'string', enum: ['compare_site', 'same_product_other_dates', 'seller_list_price', 'unknown'] },
   usual_url: str, usual_note: str, url: str, sale_end: str, travel_start: str, travel_end: str, conditions: str
 };
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['deals'], properties: { deals: { type: 'array', items: { type: 'object', additionalProperties: false, required: Object.keys(item), properties: item } } } };
 
+const PLACES = (() => { try { return JSON.parse(fs.readFileSync(new URL('./places.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 export const prompt = (day, scope = 'kr') => `오늘은 ${day} (한국시간)입니다. 한국에서 출발하거나 한국인이 살 수 있는 여행 특가를 찾아 주세요. ${scope === 'kr' ? '이번에는 한국 항공사와 한국 여행사에서 찾습니다.' : '이번에는 외국 항공사와 해외 예약 사이트에서 찾습니다. 영어로도 검색하세요. 항공권은 한국 공항에서 출발하는 것만, 숙소와 투어는 어느 나라든 됩니다. secretflying.com과 travelzoo.com은 소식을 알아내는 데만 쓰고, url에는 실제 판매처 주소를 적습니다.'}  종류는 항공권(flight), 패키지(package), 숙소(stay), 투어·입장권(ticket)입니다.
 
 찾는 법
@@ -58,9 +59,13 @@ export const prompt = (day, scope = 'kr') => `오늘은 ${day} (한국시간)입
 - usual_kind: 비교 사이트에서 확인했으면 compare_site, 같은 상품의 다른 날짜 가격이면 same_product_other_dates, 판매자가 적어 둔 정가뿐이면 seller_list_price, 모르면 unknown.
 - usual_url은 평소 가격을 실제로 본 페이지, url은 판매 페이지의 주소입니다. 검색 결과나 열어 본 페이지에 나온 주소만 씁니다.
 - key는 같은 상품의 가격을 모아 비교하기 위한 이름입니다. 예: flight:ICN-DAD:oneway, package:danang:5d
+- dest는 아래 여행지 목록의 코드입니다. 맞는 곳이 없으면 빈 문자열입니다. 여러 노선을 한꺼번에 파는 특가는 가격을 확인한 노선마다 하나씩 나눠 적습니다.
+- trip은 항공권이면 oneway(편도) 또는 roundtrip(왕복), 나머지는 none입니다. nights는 패키지의 박 수이고, 해당 없으면 0입니다.
 - title은 20자 안팎, conditions는 꼭 알아야 할 조건(위탁수하물 없음, 2인 이상, 쇼핑 횟수 등)을 짧게 적습니다.
 - 날짜는 YYYY-MM-DD이고, 페이지에 없으면 빈 문자열입니다.
-- 확인하지 못한 숫자는 짐작해서 채우지 않습니다. 조건에 맞는 것이 없으면 deals를 빈 배열로 둡니다. 빈 결과도 좋은 답입니다.`;
+- 확인하지 못한 숫자는 짐작해서 채우지 않습니다. 조건에 맞는 것이 없으면 deals를 빈 배열로 둡니다. 빈 결과도 좋은 답입니다.
+
+여행지 코드: ${Object.entries(PLACES).map(([k, v]) => k + '=' + v).join(', ')}`;
 
 export function costOf(u) {
   const c = u.cache_creation || {}, w1h = c.ephemeral_1h_input_tokens || 0, w5 = (u.cache_creation_input_tokens || 0) - w1h;
@@ -108,7 +113,8 @@ export function judge(d0, ev, history, day, rates = {}) {
   if (!(usual > 0) || off < MIN_OFF) return { drop: `실제 할인율 ${Math.round(off * 100)}%` };
   if (off > 0.97) return { drop: '가격 오류로 의심됨' };
   const page = ev.pages[norm(d.url)];
-  return { type: d.type, key: d.key, foreign: String(d0.currency).toUpperCase() !== 'KRW', title: d.title.slice(0, 40), route: d.route.slice(0, 60), price: d.price, usual, off: Math.floor(off * 100 + 1e-6), basis,
+  if (d.type === 'flight' && d.trip === 'none') return { drop: '편도인지 왕복인지 모름' };
+  return { type: d.type, dest: PLACES[d.dest] ? d.dest : '', trip: d.trip, nights: d.nights > 0 ? d.nights : 0, key: d.key, foreign: String(d0.currency).toUpperCase() !== 'KRW', title: d.title.slice(0, 40), route: d.route.slice(0, 60), price: d.price, usual, off: Math.floor(off * 100 + 1e-6), basis,
     url: d.url, seller: SELLERS[seller], sale_end: isDate(d.sale_end) ? d.sale_end : '', travel_start: isDate(d.travel_start) ? d.travel_start : '', travel_end: isDate(d.travel_end) ? d.travel_end : '',
     conditions: d.conditions.slice(0, 80), page_checked: !!page && page.includes(String(d0.price)) };
 }
@@ -143,7 +149,7 @@ const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } 
 const write = (f, d) => fs.writeFileSync(f, JSON.stringify(d, null, 1) + '\n');
 
 export async function main(call = fetch, now = new Date()) {
-  const key = process.env.ANTHROPIC_API_KEY, limit = Number(process.env.MONTHLY_LIMIT_USD || 80), day = today(now), mon = day.slice(0, 7);
+  const key = process.env.ANTHROPIC_API_KEY, limit = Number(process.env.MONTHLY_LIMIT_USD || 99), day = today(now), mon = day.slice(0, 7);
   if (!key) { console.log('ANTHROPIC_API_KEY가 아직 없어 쉽니다'); return; }
   const st = read('state.json', { spend: {}, history: {} }), old = read('deals.json', { deals: [] });
   const spent = st.spend[mon] || 0;

@@ -20,7 +20,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SCOPE: ${{ inputs.scope }}
-          MONTHLY_LIMIT_USD: ${{ vars.MONTHLY_LIMIT_USD || '80' }}
+          MONTHLY_LIMIT_USD: ${{ vars.MONTHLY_LIMIT_USD || '99' }}
       - run: |
           git config user.name taptrip-bot
           git config user.email bot@users.noreply.github.com

@@ -1,9 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { judge, costOf, evidence, main } from './deals.mjs';
-const base = { type:'flight', key:'flight:ICN-DAD:oneway', title:'인천 다낭 편도', route:'인천 → 다낭', price:90000, currency:'KRW', usual_currency:'KRW', total_included:true, usual_price:200000, usual_kind:'compare_site', usual_url:'https://www.skyscanner.co.kr/a', usual_note:'', url:'https://www.jejuair.net/ko/e?x=1', sale_end:'2027-01-05', travel_start:'', travel_end:'', conditions:'' };
+const base = { type:'flight', dest:'danang', trip:'oneway', nights:0, key:'flight:ICN-DAD:oneway', title:'인천 다낭 편도', route:'인천 → 다낭', price:90000, currency:'KRW', usual_currency:'KRW', total_included:true, usual_price:200000, usual_kind:'compare_site', usual_url:'https://www.skyscanner.co.kr/a', usual_note:'', url:'https://www.jejuair.net/ko/e?x=1', sale_end:'2027-01-05', travel_start:'', travel_end:'', conditions:'' };
 const ev = evidence([{type:'web_search_tool_result',content:[{url:'https://www.jejuair.net/ko/e?x=1'},{url:'https://www.skyscanner.co.kr/a'},{url:'https://jejuair.net.evil.com/e'}]},{type:'web_fetch_tool_result',content:{url:'https://www.jejuair.net/ko/e?x=1',content:{source:{data:'편도 총액 90,000원'}}}}]);
 const J = (o, h = {}) => judge({ ...base, ...o }, ev, h, '2027-01-01');
-test('통과', () => { const j = J({}); assert.equal(j.off, 55); assert.equal(j.page_checked, true); });
+test('통과', () => { const j = J({}); assert.equal(j.off, 55); assert.equal(j.dest, 'danang'); assert.ok(J({trip:'none'}).drop); assert.equal(J({dest:'없는곳'}).dest, ''); assert.equal(j.page_checked, true); });
 test('탈락', () => {
   for (const o of [{price:120000},{total_included:false},{usual_kind:'seller_list_price'},{sale_end:'2026-12-31'},{url:'https://jejuair.net.evil.com/e'},{url:'https://www.jejuair.net/made-up'},{usual_url:'https://www.skyscanner.co.kr/made-up'},{price:2000},{url:'http://www.jejuair.net/ko/e?x=1'}]) assert.ok(J(o).drop, JSON.stringify(o));
 });
