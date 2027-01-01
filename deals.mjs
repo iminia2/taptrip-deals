@@ -50,8 +50,8 @@ export const prompt = (day, scope = 'kr') => `오늘은 ${day} (한국시간)입
 
 찾는 법
 1. 항공사 공식 특가 페이지와 여행사의 땡처리·긴급모객·타임세일 페이지를 검색합니다.
-2. 지금 살 수 있고, 평소 가격의 절반 이하로 보이는 것만 남깁니다. 75% 이상 싼 것을 가장 먼저 찾습니다.
-3. 남은 후보는 평소 가격을 따로 확인합니다. 같은 노선·비슷한 시기의 일반 가격을 가격 비교 사이트에서 찾거나, 같은 상품의 다른 출발일 가격을 찾습니다.
+2. 평소보다 75% 이상 싼 것을 가장 먼저 찾고, 그다음은 절반 이하인 것을 찾습니다.
+3. 싸 보이는 후보는 평소 가격을 따로 확인합니다. 같은 노선·비슷한 시기의 일반 가격을 가격 비교 사이트에서 찾거나, 같은 상품의 다른 출발일 가격을 찾습니다.
 4. 판매 페이지를 열어 가격과 판매 마감일을 확인합니다.
 
 적는 법
@@ -64,7 +64,8 @@ export const prompt = (day, scope = 'kr') => `오늘은 ${day} (한국시간)입
 - trip은 항공권이면 oneway(편도) 또는 roundtrip(왕복), 나머지는 none입니다. nights는 패키지의 박 수이고, 해당 없으면 0입니다.
 - title은 20자 안팎, conditions는 꼭 알아야 할 조건(위탁수하물 없음, 2인 이상, 쇼핑 횟수 등)을 짧게 적습니다.
 - 날짜는 YYYY-MM-DD이고, 페이지에 없으면 빈 문자열입니다.
-- 확인하지 못한 숫자는 짐작해서 채우지 않습니다. 조건에 맞는 것이 없으면 deals를 빈 배열로 둡니다. 빈 결과도 좋은 답입니다.
+- 확인하지 못한 숫자는 짐작해서 채우지 않습니다. 
+- 지금 살 수 있고 총액이 실제로 보이는 상품은 크게 싸지 않아도 모두 적습니다(많으면 싼 순서로 20개까지). 특가인지는 따로 판정하고, 나머지는 가격 기록으로 쌓아 나중에 비교합니다. 평소 가격을 모르면 usual_price는 0, usual_kind는 unknown, usual_url은 빈 문자열입니다. 총액이 보이는 상품이 하나도 없으면 deals를 빈 배열로 둡니다.
 
 여행지 코드: ${Object.entries(PLACES).map(([k, v]) => k + '=' + v).join(', ')}`;
 
@@ -121,6 +122,16 @@ export function judge(d0, ev, history, day, rates = {}) {
 }
 
 // 검색 도구를 단 소넷 호출 한 번. 비용은 실패해도 e.cost로 돌려준다
+// 무엇을 찾고 열었는지 기록 (막힌 곳을 알아내기 위해)
+function trace(m, cost) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  for (const b of m.content) {
+    if (b.type === 'server_tool_use') console.log(b.name === 'web_search' ? '검색:' : '열기:', b.input?.query || b.input?.url);
+    else if (b.type === 'web_search_tool_result') console.log('  결과', Array.isArray(b.content) ? b.content.length + '개 ' + b.content.slice(0, 5).map(x => x.url).join(' ') : b.content?.error_code);
+    else if (b.type === 'web_fetch_tool_result') console.log('  본문', b.content?.error_code || String(b.content?.content?.source?.data || '').length + '자');
+  }
+  const u = m.usage || {}; console.log(`사용: 입력 ${u.input_tokens} 저장 ${u.cache_creation_input_tokens || 0} 재사용 ${u.cache_read_input_tokens || 0} 출력 ${u.output_tokens} 검색 ${u.server_tool_use?.web_search_requests || 0} → $${cost.toFixed(3)}`);
+}
 export async function post(key, text, schema, domains, searches, fetches, call = fetch) {
   const messages = [{ role: 'user', content: text }], blocks = []; let cost = 0;
   const fail = m => Object.assign(new Error(m), { cost });
@@ -141,6 +152,7 @@ export async function post(key, text, schema, domains, searches, fetches, call =
       throw fail(`API ${res.status}: ${msg.slice(0, 400)}`);
     }
     const m = await res.json(); cost += costOf(m.usage || {}); blocks.push(...m.content);
+    trace(m, costOf(m.usage || {}));
     if (m.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: m.content }); continue; }
     if (m.stop_reason !== 'end_turn') throw fail('답이 끝나지 않음: ' + m.stop_reason);
     try { return { data: JSON.parse(m.content.filter(b => b.type === 'text').at(-1).text), ev: evidence(blocks), cost }; } catch { throw fail('JSON이 아님'); }
