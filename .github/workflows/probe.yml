@@ -7,4 +7,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - run: node tools/probe.mjs
+      - run: |
+          mkdir out; A='TapTripBot/0.1 (+https://github.com/iminia2/taptrip-deals)'
+          curl -sL -m 30 -A "$A" 'https://fly.ybtour.co.kr/booking/findDiscountAir.lts?efcTpCode=INV&efcCode=INV' -o out/yb.html
+          curl -sL -m 30 -A "$A" 'https://www.hanatour.com/mma/smn/EX00000021' -o out/hana.html
+          curl -sL -m 30 -A "$A" 'https://www.verygoodtour.com/' -o out/vg.html
+          curl -sL -m 30 -A "$A" 'https://www.verygoodtour.com/robots.txt' -o out/vg-robots.txt
+          curl -sL -m 30 -A "$A" 'https://www.hanatour.com/robots.txt' -o out/hana-robots.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: pages, path: out, retention-days: 1 }
