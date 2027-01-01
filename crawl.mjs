@@ -18,7 +18,7 @@ const home = c => ['ICN', 'GMP', 'SEL'].includes(c) ? 'SEL' : c;
 // 여행지 코드: 공항 코드, 없으면 상품 이름에 든 지명
 const NAMES = Object.entries(PLACES).flatMap(([k, v]) => v.replace(/\(.*?\)/g, '').split(/[·,/]/).map(x => [x.trim(), k])).filter(([n]) => n.length >= 2).sort((a, b) => b[0].length - a[0].length);
 const ALIAS = { '북해도':'sapporo','장가계':'zhangjiajie','동경':'tokyo','대만':'taipei','상해':'shanghai','북경':'beijing','호이안':'danang','비엔티엔':'vangvieng' };
-export const destOf = (code, name) => { if (PLACES[IATA[code]]) return IATA[code]; let best = null; for (const [n, k] of [...NAMES, ...Object.entries(ALIAS)]) { const i = name.replace(/사파리/g, '___').indexOf(n); if (i >= 0 && PLACES[k] && (!best || i < best.i)) best = { i, k }; } return best ? best.k : ''; };
+export const destOf = (code, name) => { if (PLACES[IATA[code]]) return IATA[code]; let best = null; for (const [n, k] of [...NAMES, ...Object.entries(ALIAS)]) { const i = name.replace(/사파리|[가-힣]+ ?출발/g, '___').indexOf(n); if (i >= 0 && PLACES[k] && (!best || i < best.i)) best = { i, k }; } return best ? best.k : ''; };
 
 // ── 페이지별 읽는 법 ──
 export function hana(html) {
@@ -30,7 +30,7 @@ export function hana(html) {
     const d = x => x ? `${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6, 8)}` : '', rt = c.itnrTypeCd === 'RT';
     if (!rt && c.itnrTypeCd !== 'OW') continue;
     out.push({ type: 'flight', from: a.depPlcCd, to: a.arrPlcCd, trip: rt ? 'roundtrip' : 'oneway', nights: 0, title: `${a.depPlcNm} ${a.arrPlcNm} ${rt ? '왕복' : '편도'}`, route: `${a.depPlcNm} → ${a.arrPlcNm}`, price, seller: '하나투어',
-      url: 'https://www.hanatour.com/v2/flights/flights-fare-list?searchCond=' + encodeURIComponent(JSON.stringify(c)), travel_start: d(a.depDt), travel_end: d(b?.depDt), conditions: /항공|에어/.test(m[2] || '') ? m[2].replace(/ 특가$/, '') : '', raw: `${m[1]} / ${m[2] || ''} / ${d(a.depDt)}~${d(b?.depDt)} / origin ${m[4]} / afterDiscount ${m[5]}` });
+      url: 'https://www.hanatour.com/v2/flights/flights-fare-list?searchCond=' + encodeURIComponent(JSON.stringify(c)), travel_start: d(a.depDt), travel_end: d(b?.depDt), conditions: /항공|에어/.test(m[2] || '') ? m[2].replace(/ 특가$/, '') : '', raw: `${a.depPlcNm}(${a.depPlcCd}) → ${a.arrPlcNm}(${a.arrPlcCd}) ${c.itnrTypeCd} / ${m[1]} / ${m[2] || ''} / ${d(a.depDt)}~${d(b?.depDt)} / origin ${m[4]} / afterDiscount ${m[5]}` });
   }
   return out;
 }
@@ -38,7 +38,7 @@ export function yb(html, url) {
   const out = [];
   for (const row of html.split(/<tr[^>]*class="tdFareEvent"/).slice(1)) {
     const g = n => ent((new RegExp(`name="${n}"[^>]*value="([^"]*)"`).exec(row) || [])[1] || '');
-    const t = text(row), p = /([\d,]{5,}) 원~?/.exec(t), dt = /(\d\d)\/(\d\d)\/(\d\d)~(\d\d)\/(\d\d)\/(\d\d)/.exec(t), tax = /유류할증료 : [\d,]+원/.test(t) && /제세공과금 : [\d,]+원/.test(t);
+    const t = text(row), p = /([\d,]{5,}) 원~?/.exec(t), dt = /(\d\d)\/(\d\d)\/(\d\d)~(\d\d)\/(\d\d)\/(\d\d)/.exec(t), tax = num((/유류할증료 : ([\d,]+)원/.exec(t) || [])[1]) >= 1000 && num((/제세공과금 : ([\d,]+)원/.exec(t) || [])[1]) >= 1000   // 세금이 0원이면 총액이 아니다;
     const city = [...row.matchAll(/class="(?:tft_str|ellipsis)">([^<]+)</g)].map(x => x[1].trim()), air = (/alt="([^"]+)" \/?><span>/.exec(row) || /alt="([^"]+)"/.exec(row) || [])[1] || '';
     const tt = g('tripType'); if (!p || !dt || !tax || !['RT', 'OW'].includes(tt)) continue;
     out.push({ type: 'flight', from: g('depCity'), to: g('arrCity'), trip: tt === 'RT' ? 'roundtrip' : 'oneway', nights: 0, title: `${city[0]} ${city[1]} ${tt === 'RT' ? '왕복' : '편도'}`, route: `${city[0]} → ${city[1]}`, price: num(p[1]), seller: '노랑풍선', url,
