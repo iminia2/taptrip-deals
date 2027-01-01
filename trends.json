@@ -1,1 +1,11 @@
-{"updated":"","dest":{}}
+{
+ "updated": "",
+ "dest": {
+  "danang": {
+   "tried": "2027-01-01"
+  },
+  "osaka": {
+   "tried": "2027-01-01"
+  }
+ }
+}
