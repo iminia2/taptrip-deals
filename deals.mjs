@@ -1,4 +1,5 @@
 // 탭여행 '지금 특가' 수집기. 소넷이 찾고, 통과 여부는 이 코드가 판정한다.
+import { keyless } from './auth.mjs';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -125,7 +126,7 @@ export async function post(key, text, schema, domains, searches, fetches, call =
   const fail = m => Object.assign(new Error(m), { cost });
   for (let t = 0; t < MAX_TURNS; t++) {
     const res = await call('https://api.anthropic.com/v1/messages', { method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2026-10-21' },
+      headers: { 'content-type': 'application/json', ...(typeof key === 'function' ? await key().catch(e => { throw fail(e.message); }) : { 'x-api-key': key }), 'anthropic-version': '2026-10-21' },
       body: JSON.stringify({ model: MODEL, max_tokens: 16000, messages, output_config: { format: { type: 'json_schema', schema } },
         tools: [
           { type: 'web_search_20260318', name: 'web_search', max_uses: searches, allowed_callers: ['direct'], allowed_domains: domains, user_location: { type: 'approximate', country: 'KR', timezone: 'Asia/Seoul' } },
@@ -149,10 +150,9 @@ const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } 
 const write = (f, d) => fs.writeFileSync(f, JSON.stringify(d, null, 1) + '\n');
 
 export async function main(call = fetch, now = new Date()) {
-  const key = (process.env.ANTHROPIC_API_KEY || '').replace(/^ANTHROPIC_API_KEY\s*=/, '').replace(/[\s"'`]/g, ''), limit = Number(process.env.MONTHLY_LIMIT_USD || 99), day = today(now), mon = day.slice(0, 7);
-  if (!key) { console.log('ANTHROPIC_API_KEY가 아직 없어 쉽니다'); return; }
-  if (!/^sk-ant-/.test(key) && process.env.GITHUB_ACTIONS) { console.log(`키 모양이 이상합니다 (sk-ant-로 시작하지 않음, 길이 ${key.length})`); return; }
-  console.log(`키 모양은 정상 (길이 ${key.length})`);
+  const limit = Number(process.env.MONTHLY_LIMIT_USD || 99), day = today(now), mon = day.slice(0, 7);
+  const key = process.env.ANTHROPIC_FEDERATION_RULE_ID && process.env.ACTIONS_ID_TOKEN_REQUEST_URL ? keyless() : process.env.ANTHROPIC_API_KEY;
+  if (!key) { console.log('Claude API 연결 정보가 없어 쉽니다'); return; }
   const st = read('state.json', { spend: {}, history: {} }), old = read('deals.json', { deals: [] });
   const spent = st.spend[mon] || 0;
   if (spent >= limit) { console.log(`이번 달 한도 $${limit}에 닿아 쉽니다 ($${spent.toFixed(2)})`); return; }

@@ -31,3 +31,12 @@ test('추세: 본 페이지의 숫자만', () => {
   assert.ok(!clean({ id:'x', months:[{month:9,price:286813},{month:1,price:520000}], lead_days:0, urls:['https://www.kayak.co.kr/b'] }, e, '2027-01-01').months);
   assert.equal(pick([{id:'a'},{id:'b'},{id:'c'}], { a:{tried:'2026-12-31'} }, '2027-01-01').map(x => x.id).join(), 'b,c');
 });
+
+import { keyless } from './auth.mjs';
+test('키 없이 로그인: 출입증을 재사용하고 오래되면 새로 받는다', async () => {
+  let now = 0, n = 0;
+  const call = async u => ({ ok: true, json: async () => u.includes('oauth/token') ? { access_token: 'T' + ++n, expires_in: 600 } : { value: 'jwt' } });
+  const k = keyless({ ACTIONS_ID_TOKEN_REQUEST_URL: 'https://g/?a=1' }, call, () => now);
+  assert.equal((await k()).authorization, 'Bearer T1'); now = 299e3; assert.equal((await k()).authorization, 'Bearer T1');
+  now = 301e3; assert.equal((await k()).authorization, 'Bearer T2');
+});

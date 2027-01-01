@@ -7,6 +7,7 @@ on:
       scope: { description: 'kr 또는 world', default: 'kr' }
 permissions:
   contents: write
+  id-token: write      # 키 없이 Claude API에 로그인
 concurrency: deals
 jobs:
   run:
@@ -18,7 +19,11 @@ jobs:
         with: { node-version: 22 }
       - run: node deals.mjs
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 아래는 비밀이 아닌 번호표입니다. 이 저장소의 main에서 돌 때만 통합니다.
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_01JffeGNFvJjyARiwW72pjFQ
+          ANTHROPIC_ORGANIZATION_ID: 97bac773-3794-4d54-a196-4b5388284f47
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01RZgdL3DCG4j4h3JAsQTumN
+          ANTHROPIC_WORKSPACE_ID: wrkspc_01RazBBxHLQcTzumWmSR1wrs
           SCOPE: ${{ inputs.scope }}
           MONTHLY_LIMIT_USD: ${{ vars.MONTHLY_LIMIT_USD || '99' }}
       - run: |
