@@ -1,7 +1,5 @@
 name: 지금 특가 갱신
 on:
-  schedule:            # UTC. 한국시간 07:12, 12:12, 18:12, 23:12
-    - cron: '12 22,3,9,14 * * *'
   workflow_dispatch:
     inputs:
       scope: { description: 'kr 또는 world', default: 'kr' }
