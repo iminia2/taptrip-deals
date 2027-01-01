@@ -132,7 +132,14 @@ export async function post(key, text, schema, domains, searches, fetches, call =
           { type: 'web_search_20260318', name: 'web_search', max_uses: searches, allowed_callers: ['direct'], allowed_domains: domains, user_location: { type: 'approximate', country: 'KR', timezone: 'Asia/Seoul' } },
           { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: fetches, allowed_callers: ['direct'], allowed_domains: domains, max_content_tokens: 6000 }
         ] }) });
-    if (!res.ok) throw fail(`API ${res.status}: ${(await res.text()).slice(0, 400)}`);
+    if (!res.ok) {
+      const msg = await res.text();
+      // 사이트가 Claude의 접속을 막아 둔 경우: 그 사이트만 빼고 다시
+      const shut = res.status === 400 && /not accessible to our user agent: \[([^\]]*)\]/.exec(msg)?.[1].match(/[a-z0-9.-]+\.[a-z]+/g);
+      const left = shut && domains.filter(d => !shut.includes(d));
+      if (left?.length && left.length < domains.length) { console.log('접속을 막은 사이트 제외:', shut.join(', ')); domains = left; t--; continue; }
+      throw fail(`API ${res.status}: ${msg.slice(0, 400)}`);
+    }
     const m = await res.json(); cost += costOf(m.usage || {}); blocks.push(...m.content);
     if (m.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: m.content }); continue; }
     if (m.stop_reason !== 'end_turn') throw fail('답이 끝나지 않음: ' + m.stop_reason);
