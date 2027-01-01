@@ -1,7 +1,7 @@
 name: 지금 특가 갱신
 on:
-  schedule:            # UTC. 한국시간 07:12, 12:12, 18:12, 23:12
-    - cron: '12 22,3,9,14 * * *'
+  schedule:            # 매시간 12분쯤. 여행사 페이지는 그중 하루 4번 정도만 다시 읽는다
+    - cron: '12 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: write

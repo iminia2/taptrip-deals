@@ -176,7 +176,11 @@ const sig = x => `${x.key}|${x.seller}|${x.price}`;
 
 export async function main(call = fetch, now = new Date(), key) {
   const day = today(now), mon = day.slice(0, 7), limit = Number(process.env.MONTHLY_LIMIT_USD || 99), st = read('state.json', { spend: {}, history: {} });
-  const { all, ok } = await sources(call, day, st), token = (process.env.TRAVELPAYOUTS_TOKEN || '').trim();
+  // 여행사 페이지는 5시간 반에 한 번만 다시 읽어 부담을 주지 않는다. 그 사이에는 지난번에 읽은 것을 쓴다
+  const fresh = st.agency && now - new Date(st.agency.at) < 5.5 * 3600e3, got = fresh ? st.agency : await sources(call, day, st);
+  if (!fresh && got.all.length) st.agency = { at: now.toISOString(), all: got.all, ok: got.ok };
+  const all = got.all.map(x => ({ ...x, seen: (st.agency || {}).at })), ok = [...got.ok]; if (fresh) console.log(`여행사: ${st.agency.at}에 읽은 ${all.length}개 사용`);
+  const token = (process.env.TRAVELPAYOUTS_TOKEN || '').trim();
   if (token) {
     const tr = read('trends.json', { updated: '', dest: {} });
     try { const x = await (await call('https://open.er-api.com/v6/latest/KRW')).json(); if (x.rates?.USD) st.rates = { USD: x.rates.USD }; } catch {}
@@ -199,7 +203,7 @@ export async function main(call = fetch, now = new Date(), key) {
   }
   const good = new Set(st.check?.good || []), bad = new Set(st.check?.bad || []), fine = list.filter(x => !bad.has(sig(x)));
   for (const x of fine) { if (x.src === 'tp') continue; const h = st.history[x.key] ||= [], same = h.find(y => y.d === day); if (same) same.p = Math.min(same.p, x.price); else h.push({ d: day, p: x.price }); st.history[x.key] = h.slice(-120); }
-  const stamp = now.toISOString(), pub = ({ raw, code, from, to, full, src, ...x }) => ({ ...x, foreign: false, sale_end: '', seen: stamp });
+  const stamp = now.toISOString(), pub = ({ raw, code, from, to, full, src, ...x }) => ({ ...x, foreign: false, sale_end: '', seen: x.seen || stamp });
   const deals = fine.filter(x => x.off >= MIN_OFF && x.off <= 97 && good.has(sig(x))).sort((a, b) => b.off - a.off).slice(0, 40).map(x => ({ ...pub(x), basis: x.basis || '그동안 기록한 가격의 중간값' }));
   // 평소 가격이 쌓이기 전에도 보여 줄 '오늘의 최저가': 여행지와 종류마다 가장 싼 것 하나
   const one = new Map(); for (const x of fine) { const k = x.type + (x.dest || x.key); if (!one.has(k)) one.set(k, x); }
