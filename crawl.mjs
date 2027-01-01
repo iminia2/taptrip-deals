@@ -130,6 +130,7 @@ async function sources(call, day, st) {
 
 // ── Travelpayouts(Aviasales) 항공 가격 데이터: 최근 이틀 동안 사람들이 검색한 왕복 요금 ──
 export const MARKER = '834211';
+const AIR = { '7C':'제주항공',LJ:'진에어',TW:'트리니티항공',ZE:'이스타항공',RS:'에어서울',BX:'에어부산',KE:'대한항공',OZ:'아시아나항공',YP:'에어프레미아',WE:'파라타항공',RF:'에어로케이',VJ:'비엣젯항공',VN:'베트남항공',MM:'피치항공',ZG:'집에어',JL:'일본항공',NH:'전일본공수',CA:'중국국제항공',MU:'중국동방항공',CZ:'중국남방항공',SC:'산둥항공',ZH:'선전항공',MF:'샤먼항공',HU:'하이난항공','3U':'쓰촨항공','9C':'춘추항공',HO:'준야오항공',UO:'홍콩익스프레스',CX:'캐세이퍼시픽',HX:'홍콩항공',HB:'그레이터베이항공',NX:'에어마카오','5J':'세부퍼시픽',PR:'필리핀항공',Z2:'필리핀 에어아시아',TR:'스쿠트',SQ:'싱가포르항공',TG:'타이항공',AK:'에어아시아',D7:'에어아시아 엑스',FD:'타이 에어아시아',XJ:'타이 에어아시아 엑스',MH:'말레이시아항공',OD:'바틱에어 말레이시아',GA:'가루다인도네시아',BR:'에바항공',CI:'중화항공',IT:'타이거에어 타이완',TK:'터키항공',EY:'에티하드항공',QR:'카타르항공',EK:'에미레이트항공',AI:'에어인디아',AC:'에어캐나다',WS:'웨스트젯',AA:'아메리칸항공',UA:'유나이티드항공',DL:'델타항공',HA:'하와이안항공',AS:'알래스카항공',QF:'콴타스',JQ:'젯스타',LH:'루프트한자',AF:'에어프랑스',KL:'KLM',BA:'영국항공',AY:'핀에어',LO:'폴란드항공',LX:'스위스항공',OS:'오스트리아항공',T5:'투르크메니스탄항공',ET:'에티오피아항공' };
 const CITY = { TYO:'tokyo',OSA:'osaka',FUK:'fukuoka',OKA:'okinawa',SPK:'sapporo',NGO:'nagoya',TPE:'taipei',DAD:'danang',HAN:'hanoi',SGN:'hochiminh',NHA:'nhatrang',PQC:'phuquoc',BKK:'bangkok',HKT:'phuket',CNX:'chiangmai',SIN:'singapore',KUL:'kualalumpur',BKI:'kotakinabalu',DPS:'bali',CEB:'cebu',MNL:'manila',KLO:'boracay',HKG:'hongkong',MFM:'macau',SHA:'shanghai',BJS:'beijing',GUM:'guam',SPN:'saipan',HNL:'hawaii',NYC:'newyork',LAX:'losangeles',SFO:'sanfrancisco',LON:'london',PAR:'paris',ROM:'rome',BCN:'barcelona',SYD:'sydney',IST:'istanbul',DXB:'dubai' };
 export function tpRead(rows, code, day, fx = 1) {   // 출발일마다 가장 싼 것 → 같은 달 다른 출발일과 비교, 달마다 중간값
   const by = new Map(), id = CITY[code];
@@ -144,7 +145,7 @@ export function tpRead(rows, code, day, fx = 1) {   // 출발일마다 가장 �
     if (l.length < 5) continue; const k = +m.slice(5); months[k] ||= Math.round(median(l.map(v => v.price)));
     const c = [...l].sort((p, q) => p.price - q.price)[0], rest = l.filter(v => v !== c), usual = rest.length >= MIN_DAYS ? Math.round(median(rest.map(v => v.price))) : 0;
     items.push({ type: 'flight', from: 'SEL', to: code, trip: 'roundtrip', nights: 0, title: `서울 ${PLACES[id].replace(/ ?\(.*\)/, '')} 왕복`, route: `서울 → ${PLACES[id]}`, price: c.price, seller: 'Aviasales', url: `https://www.aviasales.com${c.x.link}${c.x.link.includes('?') ? '&' : '?'}marker=${MARKER}`,
-      travel_start: c.a, travel_end: c.b, conditions: [c.x.airline, c.x.transfers > 0 || c.x.return_transfers > 0 ? '경유' : '직항'].filter(Boolean).join(' · '), usual, basis: usual ? `같은 달 다른 출발일 ${rest.length}일의 중간값` : '', src: 'tp',
+      travel_start: c.a, travel_end: c.b, conditions: [AIR[c.x.airline] || c.x.airline, c.x.transfers > 0 || c.x.return_transfers > 0 ? '경유' : '직항'].filter(Boolean).join(' · '), usual, basis: usual ? `같은 달 다른 출발일 ${rest.length}일의 중간값` : '', src: 'tp',
       raw: `${c.x.origin}-${c.x.destination} ${c.a}~${c.b} price ${c.price}원 ${c.x.airline} 경유 ${c.x.transfers}/${c.x.return_transfers} / 같은 달 출발일별: ${rest.slice(0, 12).map(v => v.a.slice(5) + '=' + v.price).join(', ')}` });
   }
   return { items, months };
