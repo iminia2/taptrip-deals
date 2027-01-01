@@ -144,7 +144,7 @@ const write = (f, d) => fs.writeFileSync(f, JSON.stringify(d, null, 1) + '\n');
 
 export async function main(call = fetch, now = new Date()) {
   const key = process.env.ANTHROPIC_API_KEY, limit = Number(process.env.MONTHLY_LIMIT_USD || 80), day = today(now), mon = day.slice(0, 7);
-  if (!key) throw new Error('ANTHROPIC_API_KEY가 없습니다');
+  if (!key) { console.log('ANTHROPIC_API_KEY가 아직 없어 쉽니다'); return; }
   const st = read('state.json', { spend: {}, history: {} }), old = read('deals.json', { deals: [] });
   const spent = st.spend[mon] || 0;
   if (spent >= limit) { console.log(`이번 달 한도 $${limit}에 닿아 쉽니다 ($${spent.toFixed(2)})`); return; }
