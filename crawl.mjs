@@ -61,10 +61,24 @@ export function vg(html) {
   return out;
 }
 
+// 참좋은여행 출발일별 가격표: 예약할 수 있는 가장 싼 출발일을 고르고, 같은 상품의 다른 출발일 가격과 비교한다
+export function vgCalendar(x, pages, day) {
+  const rows = new Map();
+  for (const h of pages) for (const m of h.matchAll(/"IsBtnReserve":(true|false)[\s\S]{0,400}?"PriceSeq":(\d+),"ProductCode":"([^"]+)"[\s\S]{0,160}?"Value":"(\d{4}-\d\d-\d\d)[\s\S]{0,160}?"Value":"(\d{4}-\d\d-\d\d)[\s\S]{0,500}?"ProductName":"([^"]*)"[\s\S]{0,80}?"TourNight":(\d+),"TourDay":(\d+),"ReserveCount":\d+,"AdultPrice":(\d+),"TransCode":"[^"]*","TransNumber":"[^"]*","TrasnName":"([^"]*)"/g))
+    rows.set(m[3] + m[2], { can: m[1] === 'true', seq: m[2], code: m[3].trim(), start: m[4], end: m[5], name: m[6], night: +m[7], days: +m[8], price: +m[9], air: m[10] });
+  const all = [...rows.values()].filter(y => y.price >= 50000 && y.start >= day), best = all.filter(y => y.can).sort((a, b) => a.price - b.price || (a.start < b.start ? -1 : 1))[0];
+  if (!best) return null;
+  const same = all.filter(y => y.days === best.days && y.start !== best.start), n = new Set(same.map(y => y.start)).size;
+  const usual = n >= MIN_DAYS ? Math.round(median(same.map(y => y.price))) : 0;
+  return { ...x, price: best.price, nights: best.night, title: shortTitle(x.full).replace(/\s*\d+(박)?(\/\d+)*일(\/\d+일)*/g, '').trim() + ` ${best.days}일`, url: `https://www.verygoodtour.com/Product/PackageDetail?ProCode=${encodeURIComponent(best.code)}&PriceSeq=${best.seq}`,
+    travel_start: best.start, travel_end: best.end, conditions: [best.air, ...['노쇼핑', '노옵션', '노팁'].filter(w => x.full.includes(w))].join(' · '), usual, basis: usual ? `같은 상품 다른 출발일 ${n}일의 중간값` : '', raw: `상품명: ${x.full} / 출발 ${best.start} 도착 ${best.end} / ${best.night}박 ${best.days}일 / AdultPrice ${best.price} / ${best.air} / 같은 일정 다른 출발일 가격: ${same.slice(0, 12).map(y => y.start.slice(5) + '=' + y.price).join(', ')}` };
+}
+
 // ── 판정 ──
 export const keyOf = x => x.type === 'flight' ? `flight:${home(x.from)}-${destOf(x.to, '') || x.to}:${x.trip}:${x.travel_start.slice(5, 7)}` : `package:${x.seller}:${x.code}`;
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export function rate(x, history, day) {   // 다른 날짜 10일 이상 쌓인 가격의 중간값과 비교. 모자라면 할인율을 말하지 않는다
+  if (x.usual > 0) return { usual: x.usual, off: Math.floor((1 - x.price / x.usual) * 100) };
   const past = (history[x.key] || []).filter(h => h.d < day); if (past.length < MIN_DAYS) return { usual: 0, off: null };
   const usual = Math.round(median(past.map(h => h.p))); return { usual, off: Math.floor((1 - x.price / usual) * 100) };
 }
@@ -89,12 +103,17 @@ export function blocked(robots, path) {
   for (const [k, v] of use.flatMap(x => x.r)) { const re = new RegExp('^' + v.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')); if (re.test(path) && (v.length > best[1].length || (v.length === best[1].length && k === 'allow'))) best = [k, v]; }
   return best[0] === 'disallow';
 }
-async function sources(call) {
+async function sources(call, day, st) {
   const all = [], ok = [], rb = {};
   const page = async u => { const x = new URL(u); if (!(x.host in rb)) { const r = await call(x.origin + '/robots.txt', { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) }); if (r.status !== 200 && r.status !== 404) throw new Error('robots ' + r.status); const t = r.status === 200 ? await r.text() : ''; rb[x.host] = /<html/i.test(t) ? '' : t; } if (blocked(rb[x.host], x.pathname + x.search)) throw new Error('robots.txt가 막음'); const t = await get(u, call); await wait(process.env.GITHUB_ACTIONS ? 1200 : 0); return t; };
   const run = async (name, f) => { try { const l = await f(); all.push(...l); if (l.length) ok.push(name); console.log(`${name}: ${l.length}개`); } catch (e) { console.log(`${name}: 실패 ${e.message}`); } };
   await run('하나투어', async () => hana(await page('https://www.hanatour.com/mma/smn/EX00000021')));
-  await run('참좋은여행', async () => vg(await page('https://www.verygoodtour.com/')));
+  await run('참좋은여행', async () => {
+    if (st.vg?.day === day) return st.vg.items;              // 큰 표라서 하루 한 번만 읽는다
+    const l = vg(await page('https://www.verygoodtour.com/')), out = [], [Y, M] = day.split('-').map(Number);
+    for (const x of l) { const pages = []; for (let i = 0; i < 3; i++) { const d = new Date(Date.UTC(Y, M - 1 + i, 1)); try { pages.push(await page(`https://www.verygoodtour.com/Product/ProductCalendarSearch?MasterCode=${x.code}&MenuCode=leaveLayer&Year=${d.getUTCFullYear()}&Month=${String(d.getUTCMonth() + 1).padStart(2, '0')}`)); } catch (e) { console.log('  참좋은여행', x.code, e.message); } } const y = vgCalendar(x, pages, day); if (y) out.push(y); }
+    if (out.length) st.vg = { day, items: out }; return out;
+  });
   await run('노랑풍선', async () => {
     const base = 'https://fly.ybtour.co.kr/booking/findDiscountAir.lts?efcTpCode=INV&efcCode=INV', first = await page(base), l = yb(first, base);
     const codes = (h, t) => [...new Set([...ent(h).matchAll(new RegExp(`getFare\\('${t}', "([^"]+)", '', ''`, 'g'))].map(m => m[1].replace(/\\\//g, '/')))];
@@ -121,7 +140,7 @@ const sig = x => `${x.key}|${x.seller}|${x.price}`;
 
 export async function main(call = fetch, now = new Date(), key) {
   const day = today(now), mon = day.slice(0, 7), limit = Number(process.env.MONTHLY_LIMIT_USD || 99), st = read('state.json', { spend: {}, history: {} });
-  const { all, ok } = await sources(call), list = tidy(all, day).map(x => ({ ...x, ...rate(x, st.history, day) }));
+  const { all, ok } = await sources(call, day, st), list = tidy(all, day).map(x => ({ ...x, ...rate(x, st.history, day) }));
   console.log(`정리 ${list.length}개, 여행지 연결 ${list.filter(x => x.dest).length}개`);
   if (!list.length) throw new Error('읽은 가격이 없음');
   if (st.check?.day !== day) {
@@ -139,7 +158,7 @@ export async function main(call = fetch, now = new Date(), key) {
   const good = new Set(st.check?.good || []), bad = new Set(st.check?.bad || []), fine = list.filter(x => !bad.has(sig(x)));
   for (const x of fine) { const h = st.history[x.key] ||= [], same = h.find(y => y.d === day); if (same) same.p = Math.min(same.p, x.price); else h.push({ d: day, p: x.price }); st.history[x.key] = h.slice(-120); }
   const stamp = now.toISOString(), pub = ({ raw, code, from, to, full, ...x }) => ({ ...x, foreign: false, sale_end: '', seen: stamp });
-  const deals = fine.filter(x => x.off >= MIN_OFF && x.off <= 97 && good.has(sig(x))).sort((a, b) => b.off - a.off).slice(0, 40).map(x => ({ ...pub(x), basis: '그동안 기록한 가격의 중간값' }));
+  const deals = fine.filter(x => x.off >= MIN_OFF && x.off <= 97 && good.has(sig(x))).sort((a, b) => b.off - a.off).slice(0, 40).map(x => ({ ...pub(x), basis: x.basis || '그동안 기록한 가격의 중간값' }));
   // 평소 가격이 쌓이기 전에도 보여 줄 '오늘의 최저가': 여행지와 종류마다 가장 싼 것 하나
   const one = new Map(); for (const x of fine) { const k = x.type + (x.dest || x.key); if (!one.has(k)) one.set(k, x); }
   write('deals.json', { updated: stamp, deals, lows: [...one.values()].slice(0, 80).map(pub), sources: ok });
