@@ -1,8 +1,21 @@
 {
  "spend": {
-  "2027-01": 1.2149
+  "2027-01": 2.5624
  },
- "history": {},
+ "history": {
+  "flight:PUS-FUK:roundtrip": [
+   {
+    "d": "2027-01-01",
+    "p": 276900
+   }
+  ],
+  "flight:ICN-FUK:roundtrip": [
+   {
+    "d": "2027-01-01",
+    "p": 379000
+   }
+  ]
+ },
  "rates": {
   "KRW": 1,
   "AED": 0.002762,
