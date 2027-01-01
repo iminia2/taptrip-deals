@@ -1,8 +1,8 @@
 name: 지금 특가 갱신
 on:
-  workflow_dispatch:
-    inputs:
-      scope: { description: 'kr 또는 world', default: 'kr' }
+  schedule:            # UTC. 한국시간 07:12, 12:12, 18:12, 23:12
+    - cron: '12 22,3,9,14 * * *'
+  workflow_dispatch: {}
 permissions:
   contents: write
   id-token: write      # 키 없이 Claude API에 로그인
@@ -15,17 +15,16 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - run: node deals.mjs
+      - run: node crawl.mjs
         env:
           # 아래는 비밀이 아닌 번호표입니다. 이 저장소의 main에서 돌 때만 통합니다.
           ANTHROPIC_FEDERATION_RULE_ID: fdrl_01JffeGNFvJjyARiwW72pjFQ
           ANTHROPIC_ORGANIZATION_ID: 97bac773-3794-4d54-a196-4b5388284f47
           ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01RZgdL3DCG4j4h3JAsQTumN
           ANTHROPIC_WORKSPACE_ID: wrkspc_01RazBBxHLQcTzumWmSR1wrs
-          SCOPE: ${{ inputs.scope }}
           MONTHLY_LIMIT_USD: ${{ vars.MONTHLY_LIMIT_USD || '99' }}
       - run: |
           git config user.name taptrip-bot
           git config user.email bot@users.noreply.github.com
-          git add deals.json state.json trends.json
+          git add deals.json state.json
           git diff --cached --quiet || (git commit -m "특가 갱신" && git push)

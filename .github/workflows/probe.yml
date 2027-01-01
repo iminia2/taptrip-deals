@@ -8,11 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
-          mkdir out; A='TapTripBot/0.1 (+https://github.com/iminia2/taptrip-deals)'
-          curl -sL -m 30 -A "$A" 'https://fly.ybtour.co.kr/booking/findDiscountAir.lts?efcTpCode=INV&efcCode=INV' -o out/yb.html
-          curl -sL -m 30 -A "$A" 'https://www.hanatour.com/mma/smn/EX00000021' -o out/hana.html
-          curl -sL -m 30 -A "$A" 'https://www.verygoodtour.com/' -o out/vg.html
-          curl -sL -m 30 -A "$A" 'https://www.verygoodtour.com/robots.txt' -o out/vg-robots.txt
-          curl -sL -m 30 -A "$A" 'https://www.hanatour.com/robots.txt' -o out/hana-robots.txt
+          mkdir out; A='TapTripBot/0.1 (+https://github.com/iminia2/taptrip-deals)'; n=0
+          for u in https://www.verygoodtour.com/Scripts/Product.min.js https://www.verygoodtour.com/Scripts/design/common.min.js https://www.verygoodtour.com/Scripts/home.min.js https://www.verygoodtour.com/Scripts/design/plan.min.js https://www.hanatour.com/ https://www.hanatour.com/promotion/plan/PM006787B572 https://www.ybtour.co.kr/ https://www.ybtour.co.kr/promotion/list.yb https://www.onlinetour.co.kr/ https://www.interparktour.com/ https://www.lottetour.com/ https://www.kyowontour.com/ https://www.webtour.com/ ; do n=$((n+1)); echo "$n $u $(curl -sL -m 30 -A "$A" -w '%{http_code} %{size_download}' "$u" -o out/$n.html)" | tee -a out/list.txt; o=$(echo $u | cut -d/ -f1-3); curl -sL -m 20 -A "$A" "$o/robots.txt" -o out/$n-robots.txt; done
       - uses: actions/upload-artifact@v4
         with: { name: pages, path: out, retention-days: 1 }

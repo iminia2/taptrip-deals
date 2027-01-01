@@ -139,10 +139,10 @@ export async function post(key, text, schema, domains, searches, fetches, call =
     const res = await call('https://api.anthropic.com/v1/messages', { method: 'POST',
       headers: { 'content-type': 'application/json', ...(typeof key === 'function' ? await key().catch(e => { throw fail(e.message); }) : { 'x-api-key': key }), 'anthropic-version': '2026-10-21' },
       body: JSON.stringify({ model: MODEL, max_tokens: 16000, messages, output_config: { format: { type: 'json_schema', schema } },
-        tools: [
+        tools: searches ? [
           { type: 'web_search_20260318', name: 'web_search', max_uses: searches, allowed_callers: ['direct'], allowed_domains: domains, user_location: { type: 'approximate', country: 'KR', timezone: 'Asia/Seoul' } },
           { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: fetches, allowed_callers: ['direct'], allowed_domains: domains, max_content_tokens: 6000 }
-        ] }) });
+        ] : undefined }) });
     if (!res.ok) {
       const msg = await res.text();
       // 사이트가 Claude의 접속을 막아 둔 경우: 그 사이트만 빼고 다시
