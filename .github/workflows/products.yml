@@ -1,0 +1,23 @@
+name: 여행 상품 갱신
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+    inputs: { batch: { description: 몇 곳, default: '30' } }
+permissions: { contents: write }
+concurrency: products
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node products.mjs
+        env: { BATCH: "${{ inputs.batch || '30' }}" }
+      - run: |
+          git config user.name taptrip-bot
+          git config user.email bot@users.noreply.github.com
+          git add products.json
+          git diff --cached --quiet || (git commit -qm "여행 상품 갱신" && git pull -q --rebase && git push -q)
