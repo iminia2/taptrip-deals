@@ -47,7 +47,7 @@ export function yb(html, url) {
   return out;
 }
 export function shortTitle(t) {   // 해시태그는 떼고, 지역 이름이 괄호 안에만 있으면 그것을 제목으로
-  const tag = (/^\[([^\]]*)\]/.exec(t) || [])[1] || '', body = t.replace(/^(\[[^\]]*\]\s*)+/, ''), days = (/\d+(?:박)?(?:\/\d+)*일(?:\/\d+일)*/.exec(body) || /\d+(?:\/\d+)*일/.exec(tag) || [''])[0];
+  const tag = (/^\[([^\]]*)\]/.exec(t) || [])[1] || '', body = t.replace(/^(\[[^\]]*\]\s*)+/, '').replace(/^BEST 상품\s*/, '').replace(/^부산출발 \| /, '부산 출발 ').replace(/[\[\]_]/g, ' ').replace(/\s+/g, ' ').trim(), days = (/\d+(?:박)?(?:\/\d+)*일(?:\/\d+일)*/.exec(body) || /\d+(?:\/\d+)*일/.exec(tag) || [''])[0];
   if (destOf('', body.replace(/#\S+(\s[^#\d]+)?/g, ' '))) return body.replace(/#.*$/, '').trim() || body;
   const place = tag.split('_').find(x => destOf('', x)); return place ? `${place.replace(/\s*\d.*$/, '')} ${days}`.trim() : body.replace(/#.*$/, '').trim() || body;
 }
@@ -71,7 +71,7 @@ export function vgCalendar(x, pages, day) {
   const same = all.filter(y => y.days === best.days && y.start !== best.start), n = new Set(same.map(y => y.start)).size;
   const usual = n >= MIN_DAYS ? Math.round(median(same.map(y => y.price))) : 0;
   return { ...x, price: best.price, nights: best.night, title: shortTitle(x.full).replace(/\s*\d+(박)?(\/\d+)*일(\/\d+일)*/g, '').trim() + ` ${best.days}일`, url: `https://www.verygoodtour.com/Product/PackageDetail?ProCode=${encodeURIComponent(best.code)}&PriceSeq=${best.seq}`,
-    travel_start: best.start, travel_end: best.end, conditions: [best.air, ...['노쇼핑', '노옵션', '노팁'].filter(w => x.full.includes(w))].join(' · '), usual, basis: usual ? `같은 상품 다른 출발일 ${n}일의 중간값` : '', raw: `상품명: ${x.full} / 출발 ${best.start} 도착 ${best.end} / ${best.night}박 ${best.days}일 / AdultPrice ${best.price} / ${best.air} / 같은 일정 다른 출발일 가격: ${same.slice(0, 12).map(y => y.start.slice(5) + '=' + y.price).join(', ')}` };
+    travel_start: best.start, travel_end: best.end, conditions: [best.air.trim(), ...['노쇼핑', '노옵션', '노팁'].filter(w => x.full.includes(w))].join(' · '), usual, basis: usual ? `같은 상품 다른 출발일 ${n}일의 중간값` : '', raw: `상품명: ${x.full} / 출발 ${best.start} 도착 ${best.end} / ${best.night}박 ${best.days}일 / AdultPrice ${best.price} / ${best.air} / 같은 일정 다른 출발일 가격: ${same.slice(0, 12).map(y => y.start.slice(5) + '=' + y.price).join(', ')}` };
 }
 
 // ── 판정 ──
