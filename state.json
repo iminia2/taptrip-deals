@@ -1,8 +1,345 @@
 {
  "spend": {
-  "2027-01": 2.5847
+  "2027-01": 2.6018
  },
- "history": {},
+ "history": {
+  "flight:PUS-fukuoka:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 276900
+   }
+  ],
+  "flight:PUS-FSZ:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 278000
+   }
+  ],
+  "flight:SEL-shanghai:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 300500
+   }
+  ],
+  "flight:SEL-MYJ:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 309000
+   }
+  ],
+  "flight:SEL-nagoya:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 309000
+   }
+  ],
+  "flight:CJJ-nagoya:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 315000
+   }
+  ],
+  "flight:PUS-okinawa:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 315000
+   }
+  ],
+  "flight:SEL-fukuoka:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 317800
+   }
+  ],
+  "flight:PUS-osaka:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 324200
+   }
+  ],
+  "flight:SEL-YGJ:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 326700
+   }
+  ],
+  "flight:SEL-FSZ:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 334900
+   }
+  ],
+  "flight:PUS-osaka:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 335000
+   }
+  ],
+  "flight:PUS-SHI:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 337900
+   }
+  ],
+  "flight:SEL-macau:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 345500
+   }
+  ],
+  "flight:SEL-hongkong:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 346000
+   }
+  ],
+  "flight:PUS-tokyo:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 347000
+   }
+  ],
+  "flight:SEL-osaka:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 349000
+   }
+  ],
+  "flight:SEL-okinawa:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 354900
+   }
+  ],
+  "flight:CJJ-MYJ:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 359000
+   }
+  ],
+  "flight:SEL-tokyo:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 361200
+   }
+  ],
+  "flight:SEL-sapporo:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 364900
+   }
+  ],
+  "flight:SEL-danang:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 365600
+   }
+  ],
+  "flight:SEL-TAK:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 369000
+   }
+  ],
+  "flight:SEL-nhatrang:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 374200
+   }
+  ],
+  "flight:SEL-phuquoc:roundtrip:03": [
+   {
+    "d": "2027-01-01",
+    "p": 376700
+   }
+  ],
+  "flight:SEL-fukuoka:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 379000
+   }
+  ],
+  "flight:SEL-osaka:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 382300
+   }
+  ],
+  "package:참좋은여행:APP1100": [
+   {
+    "d": "2027-01-01",
+    "p": 399000
+   }
+  ],
+  "package:참좋은여행:APP5440": [
+   {
+    "d": "2027-01-01",
+    "p": 399000
+   }
+  ],
+  "package:참좋은여행:APP0005": [
+   {
+    "d": "2027-01-01",
+    "p": 399000
+   }
+  ],
+  "flight:SEL-danang:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 408300
+   }
+  ],
+  "flight:SEL-tokyo:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 409200
+   }
+  ],
+  "flight:SEL-fukuoka:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 440600
+   }
+  ],
+  "flight:SEL-sapporo:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 449000
+   }
+  ],
+  "flight:SEL-HKD:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 449000
+   }
+  ],
+  "flight:SEL-tokyo:roundtrip:02": [
+   {
+    "d": "2027-01-01",
+    "p": 474000
+   }
+  ],
+  "package:참좋은여행:APP6140": [
+   {
+    "d": "2027-01-01",
+    "p": 549000
+   }
+  ],
+  "package:참좋은여행:APP7579": [
+   {
+    "d": "2027-01-01",
+    "p": 549000
+   }
+  ],
+  "flight:SEL-okinawa:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 549000
+   }
+  ],
+  "flight:PUS-sapporo:roundtrip:01": [
+   {
+    "d": "2027-01-01",
+    "p": 565900
+   }
+  ],
+  "package:참좋은여행:APP0357": [
+   {
+    "d": "2027-01-01",
+    "p": 569000
+   }
+  ],
+  "package:참좋은여행:APP4057": [
+   {
+    "d": "2027-01-01",
+    "p": 599000
+   }
+  ],
+  "package:참좋은여행:APP9523": [
+   {
+    "d": "2027-01-01",
+    "p": 599000
+   }
+  ],
+  "package:참좋은여행:APP2470": [
+   {
+    "d": "2027-01-01",
+    "p": 639000
+   }
+  ],
+  "package:참좋은여행:APP7454": [
+   {
+    "d": "2027-01-01",
+    "p": 669000
+   }
+  ],
+  "package:참좋은여행:APP130": [
+   {
+    "d": "2027-01-01",
+    "p": 699000
+   }
+  ],
+  "package:참좋은여행:APP4663": [
+   {
+    "d": "2027-01-01",
+    "p": 699000
+   }
+  ],
+  "package:참좋은여행:APP3375": [
+   {
+    "d": "2027-01-01",
+    "p": 749000
+   }
+  ],
+  "package:참좋은여행:CPP3890": [
+   {
+    "d": "2027-01-01",
+    "p": 799000
+   }
+  ],
+  "package:참좋은여행:JPP953": [
+   {
+    "d": "2027-01-01",
+    "p": 849000
+   }
+  ],
+  "package:참좋은여행:JPP018": [
+   {
+    "d": "2027-01-01",
+    "p": 999000
+   }
+  ],
+  "package:참좋은여행:APP1146": [
+   {
+    "d": "2027-01-01",
+    "p": 999000
+   }
+  ],
+  "package:참좋은여행:APP0848": [
+   {
+    "d": "2027-01-01",
+    "p": 1049000
+   }
+  ],
+  "flight:SEL-newyork:roundtrip:06": [
+   {
+    "d": "2027-01-01",
+    "p": 1492400
+   }
+  ],
+  "package:참좋은여행:APP0075": [
+   {
+    "d": "2027-01-01",
+    "p": 1739000
+   }
+  ],
+  "package:참좋은여행:MPP123": [
+   {
+    "d": "2027-01-01",
+    "p": 4090000
+   }
+  ]
+ },
  "rates": {
   "KRW": 1,
   "AED": 0.002762,
@@ -33,7 +370,7 @@
   "CAD": 0.001086,
   "CDF": 1.746269,
   "CHF": 0.000655,
-  "CLF": 1.9e-05,
+  "CLF": 0.000019,
   "CLP": 0.770163,
   "CNH": 0.005014,
   "CNY": 0.005003,
@@ -170,5 +507,26 @@
   "ZMW": 0.016962,
   "ZWG": 0.001504,
   "ZWL": 0.001504
+ },
+ "check": {
+  "day": "2027-01-01",
+  "good": [
+   "flight:PUS-fukuoka:roundtrip:01|노랑풍선|276900",
+   "flight:SEL-MYJ:roundtrip:02|노랑풍선|309000",
+   "flight:PUS-okinawa:roundtrip:01|노랑풍선|315000",
+   "flight:SEL-YGJ:roundtrip:01|노랑풍선|326700",
+   "flight:PUS-SHI:roundtrip:01|노랑풍선|337900",
+   "flight:PUS-tokyo:roundtrip:01|노랑풍선|347000",
+   "flight:CJJ-MYJ:roundtrip:01|노랑풍선|359000",
+   "flight:SEL-danang:roundtrip:03|하나투어|365600",
+   "flight:SEL-phuquoc:roundtrip:03|하나투어|376700",
+   "package:참좋은여행:APP1100|참좋은여행|399000",
+   "flight:SEL-danang:roundtrip:02|하나투어|408300",
+   "flight:SEL-fukuoka:roundtrip:02|하나투어|440600",
+   "flight:SEL-tokyo:roundtrip:02|노랑풍선|474000",
+   "package:참좋은여행:APP7579|참좋은여행|549000",
+   "package:참좋은여행:APP0357|참좋은여행|569000"
+  ],
+  "bad": []
  }
 }
