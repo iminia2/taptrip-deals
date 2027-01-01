@@ -1,6 +1,28 @@
 {
- "updated": "2027-01-01T02:08:55.244Z",
- "deals": [],
+ "updated": "2027-01-01T02:13:23.798Z",
+ "deals": [
+  {
+   "type": "package",
+   "trip": "none",
+   "nights": 2,
+   "title": "마카오 핵심관광 + 여유로운 1/2DAY 자유시간 4일",
+   "route": "",
+   "price": 399000,
+   "seller": "참좋은여행",
+   "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=APP5440-270222TW2&PriceSeq=2",
+   "travel_start": "2027-02-22",
+   "travel_end": "2027-02-25",
+   "conditions": "트리니티항공",
+   "usual": 899000,
+   "basis": "같은 상품 다른 출발일 88일의 중간값",
+   "key": "package:참좋은여행:APP5440",
+   "dest": "macau",
+   "off": 55,
+   "foreign": false,
+   "sale_end": "",
+   "seen": "2027-01-01T02:13:23.798Z"
+  }
+ ],
  "lows": [
   {
    "type": "flight",
@@ -20,7 +42,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -40,7 +62,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -60,7 +82,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -80,7 +102,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -100,7 +122,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -120,7 +142,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -140,7 +162,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -160,7 +182,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -180,7 +202,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -200,7 +222,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -220,7 +242,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -240,7 +262,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -260,7 +282,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -280,7 +302,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -300,7 +322,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -320,7 +342,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -340,7 +362,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -360,7 +382,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -380,13 +402,13 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
    "trip": "none",
    "nights": 2,
-   "title": "BEST 상품 [홍콩] 핵심관광 + 자유시간 4일",
+   "title": "홍콩 핵심관광 + 자유시간 4일",
    "route": "",
    "price": 399000,
    "seller": "참좋은여행",
@@ -401,13 +423,13 @@
    "off": 42,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
    "trip": "none",
    "nights": 2,
-   "title": "마카오 핵심관광 + 여유로운 1/2DAY 자유시간_ 4일",
+   "title": "마카오 핵심관광 + 여유로운 1/2DAY 자유시간 4일",
    "route": "",
    "price": 399000,
    "seller": "참좋은여행",
@@ -422,7 +444,7 @@
    "off": 55,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -443,7 +465,7 @@
    "off": 46,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -463,7 +485,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -484,7 +506,7 @@
    "off": 31,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -497,7 +519,7 @@
    "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=APP7579-270301WE35&PriceSeq=7",
    "travel_start": "2027-03-01",
    "travel_end": "2027-03-05",
-   "conditions": "파라타항공  · 노옵션",
+   "conditions": "파라타항공 · 노옵션",
    "usual": 849000,
    "basis": "같은 상품 다른 출발일 88일의 중간값",
    "key": "package:참좋은여행:APP7579",
@@ -505,7 +527,7 @@
    "off": 35,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -526,7 +548,7 @@
    "off": 31,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -547,7 +569,7 @@
    "off": 33,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -568,7 +590,7 @@
    "off": 12,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -589,7 +611,7 @@
    "off": 21,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -610,7 +632,7 @@
    "off": 22,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -631,7 +653,7 @@
    "off": 24,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -652,7 +674,7 @@
    "off": 31,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -673,7 +695,7 @@
    "off": 5,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -694,7 +716,7 @@
    "off": 10,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -715,7 +737,7 @@
    "off": 25,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -736,7 +758,7 @@
    "off": 33,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -757,7 +779,7 @@
    "off": 22,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "flight",
@@ -777,7 +799,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -798,7 +820,7 @@
    "off": 13,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   },
   {
    "type": "package",
@@ -819,7 +841,7 @@
    "off": 4,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T02:08:55.244Z"
+   "seen": "2027-01-01T02:13:23.798Z"
   }
  ],
  "sources": [
