@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:05:20.907Z",
+ "updated": "2027-01-01T03:08:38.995Z",
  "deals": [
   {
    "type": "package",
@@ -43,7 +43,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -64,7 +64,7 @@
    "off": 15,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -85,7 +85,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -106,7 +106,7 @@
    "off": 18,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -127,7 +127,7 @@
    "off": 11,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -148,7 +148,7 @@
    "off": 16,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -169,7 +169,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -190,7 +190,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -231,7 +231,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -252,7 +252,7 @@
    "off": 9,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -273,7 +273,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -294,7 +294,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -315,7 +315,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -336,7 +336,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -377,7 +377,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -458,7 +458,7 @@
    "off": 23,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -479,7 +479,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -520,7 +520,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -541,7 +541,7 @@
    "off": 17,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -562,7 +562,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -603,7 +603,7 @@
    "off": 8,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "package",
@@ -687,7 +687,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -708,7 +708,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -729,7 +729,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -750,7 +750,7 @@
    "off": 15,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -875,7 +875,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "package",
@@ -980,7 +980,7 @@
    "off": 5,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "package",
@@ -1022,7 +1022,7 @@
    "off": 34,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -1043,7 +1043,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "package",
@@ -1085,7 +1085,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -1106,7 +1106,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -1127,7 +1127,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "package",
@@ -1169,7 +1169,7 @@
    "off": 28,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "flight",
@@ -1190,7 +1190,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T03:05:20.907Z"
+   "seen": "2027-01-01T03:08:38.995Z"
   },
   {
    "type": "package",

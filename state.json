@@ -1,6 +1,6 @@
 {
  "spend": {
-  "2027-01": 2.624
+  "2027-01": 2.6308
  },
  "history": {
   "flight:PUS-fukuoka:roundtrip:01": [
@@ -751,22 +751,7 @@
  "check": {
   "day": "2027-01-01",
   "good": [
-   "package:참좋은여행:APP5440|참좋은여행|399000",
-   "flight:PUS-fukuoka:roundtrip:01|노랑풍선|276900",
-   "flight:SEL-MYJ:roundtrip:02|노랑풍선|309000",
-   "flight:PUS-okinawa:roundtrip:01|노랑풍선|315000",
-   "flight:SEL-YGJ:roundtrip:01|노랑풍선|326700",
-   "flight:PUS-SHI:roundtrip:01|노랑풍선|337900",
-   "flight:PUS-tokyo:roundtrip:01|노랑풍선|347000",
-   "flight:CJJ-MYJ:roundtrip:01|노랑풍선|359000",
-   "flight:SEL-danang:roundtrip:03|하나투어|365600",
-   "flight:SEL-phuquoc:roundtrip:03|하나투어|376700",
-   "package:참좋은여행:APP1100|참좋은여행|399000",
-   "flight:SEL-tokyo:roundtrip:01|노랑풍선|409200",
-   "flight:SEL-sapporo:roundtrip:01|노랑풍선|449000",
-   "flight:SEL-tokyo:roundtrip:02|하나투어|511800",
-   "flight:SEL-okinawa:roundtrip:01|노랑풍선|549000",
-   "package:참좋은여행:APP9523|참좋은여행|599000"
+   "package:참좋은여행:APP5440|참좋은여행|399000|2027-02-22"
   ],
   "bad": []
  },
