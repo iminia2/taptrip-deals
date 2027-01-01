@@ -1,0 +1,1 @@
+{"name":"taptrip-deals","private":true,"type":"module","scripts":{"start":"node deals.mjs","test":"node --test"}}

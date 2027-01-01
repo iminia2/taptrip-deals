@@ -1,0 +1,28 @@
+name: 지금 특가 갱신
+on:
+  schedule:            # UTC. 한국시간 07:12, 12:12, 18:12, 23:12
+    - cron: '12 22,3,9,14 * * *'
+  workflow_dispatch:
+    inputs:
+      scope: { description: 'kr 또는 world', default: 'kr' }
+permissions:
+  contents: write
+concurrency: deals
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node deals.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+          MONTHLY_LIMIT_USD: ${{ vars.MONTHLY_LIMIT_USD || '80' }}
+      - run: |
+          git config user.name taptrip-bot
+          git config user.email bot@users.noreply.github.com
+          git add deals.json state.json trends.json
+          git diff --cached --quiet || (git commit -m "특가 갱신" && git push)
