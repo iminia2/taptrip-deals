@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:51:51.153Z",
+ "updated": "2027-01-02T00:43:37.075Z",
  "deals": [
   {
    "type": "package",
@@ -15,7 +15,7 @@
    "conditions": "트리니티항공",
    "usual": 899000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP5440",
    "dest": "macau",
    "off": 55,
@@ -36,14 +36,35 @@
    "travel_start": "2027-04-28",
    "travel_end": "2027-05-12",
    "conditions": "피치항공 · 직항",
-   "usual": 258187,
+   "usual": 260899,
    "basis": "같은 달 다른 출발일 11일의 중간값",
    "key": "flight:SEL-osaka:roundtrip:04",
    "dest": "osaka",
-   "off": 26,
+   "off": 27,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
+  },
+  {
+   "type": "flight",
+   "trip": "roundtrip",
+   "nights": 0,
+   "title": "서울 후쿠오카 왕복",
+   "route": "서울 → 후쿠오카",
+   "price": 235627,
+   "seller": "Aviasales",
+   "url": "https://www.aviasales.com/search/SEL0903FUK11031?t=ZE18046161001804620900000080ICNFUK18047646001804769400000080FUKICN_8b4a9f506d211856cfae4809084ea554_14844&search_date=02012027&expected_price_uuid=01a2d3cb-b5ff-8031-6c5b-a65c37f0c350&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=-Tz_VhwmKn5NP8hbF-NVmQ&expected_price_source=share&expected_price_currency=krw&expected_price=235627&marker=834211",
+   "travel_start": "2027-03-09",
+   "travel_end": "2027-03-11",
+   "conditions": "이스타항공 · 직항",
+   "usual": 0,
+   "basis": "",
+   "key": "flight:SEL-fukuoka:roundtrip:03",
+   "dest": "fukuoka",
+   "off": null,
+   "foreign": false,
+   "sale_end": "",
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -57,35 +78,14 @@
    "travel_start": "2027-03-03",
    "travel_end": "2027-03-08",
    "conditions": "이스타항공 · 직항",
-   "usual": 274628,
+   "usual": 274042,
    "basis": "같은 달 다른 출발일 12일의 중간값",
    "key": "flight:SEL-hongkong:roundtrip:03",
    "dest": "hongkong",
-   "off": 13,
+   "off": 12,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
-  },
-  {
-   "type": "flight",
-   "trip": "roundtrip",
-   "nights": 0,
-   "title": "서울 후쿠오카 왕복",
-   "route": "서울 → 후쿠오카",
-   "price": 242214,
-   "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL0903FUK11031?t=BX18046161001804620900000080ICNFUK18047592001804765500000105FUKICN_e166f5404a6953fbd0fa3e7c55443535_15270&search_date=01012027&expected_price_uuid=01a2cf05-9c17-8030-66a5-93d89714dbce&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=WT2dr9y5RiHzTRyPI-h_8w&expected_price_source=share&expected_price_currency=krw&expected_price=242214&marker=834211",
-   "travel_start": "2027-03-09",
-   "travel_end": "2027-03-11",
-   "conditions": "이스타항공 · 직항",
-   "usual": 0,
-   "basis": "",
-   "key": "flight:SEL-fukuoka:roundtrip:03",
-   "dest": "fukuoka",
-   "off": null,
-   "foreign": false,
-   "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -106,7 +106,7 @@
    "off": 18,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -120,14 +120,14 @@
    "travel_start": "2027-01-13",
    "travel_end": "2027-01-20",
    "conditions": "중국남방항공 · 직항",
-   "usual": 298387,
+   "usual": 302087,
    "basis": "같은 달 다른 출발일 20일의 중간값",
    "key": "flight:SEL-beijing:roundtrip:01",
    "dest": "beijing",
-   "off": 15,
+   "off": 16,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -148,7 +148,7 @@
    "off": 11,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -156,20 +156,20 @@
    "nights": 0,
    "title": "서울 마닐라·따가이따이 왕복",
    "route": "서울 → 마닐라·따가이따이",
-   "price": 262723,
+   "price": 260311,
    "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL2402MNL07031?t=5J18034353001803447900000270ICNMNL18044484001804466700000245MNLICN_ac485ce50fcc6dfb358fdb26a5b6ce19_16563&search_date=01012027&expected_price_uuid=01a2d1fc-c775-8031-6ba5-e24d296aacb1&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH1%7CR0%7CTBC0&itinerary_key=UTAtC4O-ZXT7lNFeHeWwmg&expected_price_source=share&expected_price_currency=krw&expected_price=262723&marker=834211",
-   "travel_start": "2027-02-24",
-   "travel_end": "2027-03-07",
-   "conditions": "세부퍼시픽 · 직항",
-   "usual": 347134,
-   "basis": "같은 달 다른 출발일 10일의 중간값",
-   "key": "flight:SEL-manila:roundtrip:02",
+   "url": "https://www.aviasales.com/search/SEL0803MNL12031?t=PR18045378001804549800000260ICNMNL18048609001804878600000235MNLICN_ba177a1967cfa220d26735dfbc07b9da_16399&search_date=02012027&expected_price_uuid=01a2d3d5-94d4-8040-af8f-4cae04eb775c&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=N5wuiB_Jzb-aNLpJTQpQSg&expected_price_source=share&expected_price_currency=krw&expected_price=260311&marker=834211",
+   "travel_start": "2027-03-08",
+   "travel_end": "2027-03-12",
+   "conditions": "필리핀항공 · 직항",
+   "usual": 0,
+   "basis": "",
+   "key": "flight:SEL-manila:roundtrip:03",
    "dest": "manila",
-   "off": 24,
+   "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -190,7 +190,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -211,7 +211,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -225,7 +225,7 @@
    "travel_start": "2027-01-24",
    "travel_end": "2027-02-01",
    "conditions": "에어부산",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:PUS-FSZ:roundtrip:01",
    "dest": "",
    "usual": 0,
@@ -245,14 +245,14 @@
    "travel_start": "2027-04-06",
    "travel_end": "2027-04-13",
    "conditions": "비엣젯항공 · 직항",
-   "usual": 309690,
-   "basis": "같은 달 다른 출발일 10일의 중간값",
+   "usual": 308770,
+   "basis": "같은 달 다른 출발일 11일의 중간값",
    "key": "flight:SEL-phuquoc:roundtrip:04",
    "dest": "phuquoc",
    "off": 8,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -266,35 +266,14 @@
    "travel_start": "2027-03-15",
    "travel_end": "2027-03-18",
    "conditions": "비엣젯항공 · 직항",
-   "usual": 329935,
-   "basis": "같은 달 다른 출발일 12일의 중간값",
+   "usual": 329589,
+   "basis": "같은 달 다른 출발일 13일의 중간값",
    "key": "flight:SEL-nhatrang:roundtrip:03",
    "dest": "nhatrang",
    "off": 12,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
-  },
-  {
-   "type": "flight",
-   "trip": "roundtrip",
-   "nights": 0,
-   "title": "서울 나고야 왕복",
-   "route": "서울 → 나고야",
-   "price": 296589,
-   "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL2104NGO24041?t=MM18083064001808313000000110GMPNGO18085788001808586000000120NGOGMP_65856b4ae2e20167114ca3974ee938cf_18197&search_date=25122026&expected_price_uuid=01a2af5c-bfb6-8040-6e13-052f7750126f&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=iwxYNv5y7B0oLhTTDKZnww&expected_price_source=share&expected_price_currency=krw&expected_price=296589&marker=834211",
-   "travel_start": "2027-04-21",
-   "travel_end": "2027-04-24",
-   "conditions": "피치항공 · 직항",
-   "usual": 0,
-   "basis": "",
-   "key": "flight:SEL-nagoya:roundtrip:04",
-   "dest": "nagoya",
-   "off": null,
-   "foreign": false,
-   "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -315,7 +294,28 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
+  },
+  {
+   "type": "flight",
+   "trip": "roundtrip",
+   "nights": 0,
+   "title": "서울 나고야 왕복",
+   "route": "서울 → 나고야",
+   "price": 304076,
+   "seller": "Aviasales",
+   "url": "https://www.aviasales.com/search/SEL1502NGO23021?t=TW18026784001802685300000115ICNNGO18033801001803387900000130NGOICN_de3522885b373b728ed9658ecf594e7f_19170&search_date=01012027&expected_price_uuid=01a2d1e1-61e9-8040-247a-837beda561af&static_fare_key=TY%7CP1_JW%7CH1%7CL1_1_15%7CCH0%7CR0%7CTBC1&itinerary_key=waaFr7rXR6iDxVsL_vsBbg&expected_price_source=share&expected_price_currency=krw&expected_price=304076&marker=834211",
+   "travel_start": "2027-02-15",
+   "travel_end": "2027-02-23",
+   "conditions": "트리니티항공 · 직항",
+   "usual": 0,
+   "basis": "",
+   "key": "flight:SEL-nagoya:roundtrip:02",
+   "dest": "nagoya",
+   "off": null,
+   "foreign": false,
+   "sale_end": "",
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -336,7 +336,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -350,7 +350,7 @@
    "travel_start": "2027-02-15",
    "travel_end": "2027-03-21",
    "conditions": "제주항공",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:SEL-MYJ:roundtrip:02",
    "dest": "",
    "usual": 0,
@@ -377,7 +377,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -391,7 +391,7 @@
    "travel_start": "2027-01-20",
    "travel_end": "2027-03-24",
    "conditions": "에어서울",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:SEL-YGJ:roundtrip:01",
    "dest": "",
    "usual": 0,
@@ -411,7 +411,7 @@
    "travel_start": "2027-02-05",
    "travel_end": "2027-03-21",
    "conditions": "제주항공",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:SEL-FSZ:roundtrip:02",
    "dest": "",
    "usual": 0,
@@ -431,7 +431,7 @@
    "travel_start": "2027-01-24",
    "travel_end": "2027-02-21",
    "conditions": "진에어",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:PUS-SHI:roundtrip:01",
    "dest": "",
    "usual": 0,
@@ -458,7 +458,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -479,7 +479,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -493,7 +493,7 @@
    "travel_start": "2027-01-26",
    "travel_end": "2027-03-23",
    "conditions": "에어로케이항공",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:CJJ-MYJ:roundtrip:01",
    "dest": "",
    "usual": 0,
@@ -520,7 +520,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -541,7 +541,49 @@
    "off": 15,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
+  },
+  {
+   "type": "flight",
+   "trip": "roundtrip",
+   "nights": 0,
+   "title": "서울 방콕 왕복",
+   "route": "서울 → 방콕",
+   "price": 361917,
+   "seller": "Aviasales",
+   "url": "https://www.aviasales.com/search/SEL1203BKK19031?t=YP18048717001804886700000370ICNBKK18054156001805469000000770BKKPKXPEKICN_08b4a005ceb80a4dcc3fd141a4b94d4a_22800&search_date=02012027&expected_price_uuid=01a2d3b2-4378-8040-2214-9bb23594f5ab&static_fare_key=TY%7CP0%7CH0%7CL1_1_15%7CCH0%7CR0%7CTBC1&itinerary_key=NAaKtcfOAnDG3zJPdnajtw&expected_price_source=share&expected_price_currency=krw&expected_price=361917&marker=834211",
+   "travel_start": "2027-03-12",
+   "travel_end": "2027-03-19",
+   "conditions": "에어프레미아 · 경유",
+   "usual": 0,
+   "basis": "",
+   "key": "flight:SEL-bangkok:roundtrip:03",
+   "dest": "bangkok",
+   "off": null,
+   "foreign": false,
+   "sale_end": "",
+   "seen": "2027-01-02T00:43:37.075Z"
+  },
+  {
+   "type": "flight",
+   "trip": "roundtrip",
+   "nights": 0,
+   "title": "서울 발리 왕복",
+   "route": "서울 → 발리",
+   "price": 363971,
+   "seller": "Aviasales",
+   "url": "https://www.aviasales.com/search/SEL2705DPS04061?t=VN18114405001811516400001325ICNSGNDPS18121248001812177600000820DPSSGNICN_4ba47daa051e5784761b152c019dfc08_22946&search_date=01012027&expected_price_uuid=01a2d31b-6733-8030-623c-a318bb380d8a&static_fare_key=TY%7CP1_JW%7CH1%7CL1_1_23%7CCH0%7CR0%7CTBC1&itinerary_key=x5ijaVcfu3d9Dexy96lcYw&expected_price_source=share&expected_price_currency=krw&expected_price=363971&marker=834211",
+   "travel_start": "2027-05-27",
+   "travel_end": "2027-06-04",
+   "conditions": "베트남항공 · 경유",
+   "usual": 0,
+   "basis": "",
+   "key": "flight:SEL-bali:roundtrip:05",
+   "dest": "bali",
+   "off": null,
+   "foreign": false,
+   "sale_end": "",
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -562,28 +604,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
-  },
-  {
-   "type": "flight",
-   "trip": "roundtrip",
-   "nights": 0,
-   "title": "서울 방콕 왕복",
-   "route": "서울 → 방콕",
-   "price": 369935,
-   "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL1002BKK24021?t=TW18022890001802304600000380ICNBKK18034284001803502500001115BKKPKXICN_53a9902e341d77317dc37f7033a6d04b_23322&search_date=01012027&expected_price_uuid=01a2d203-50d9-8031-6402-aa3ff1eb5fe5&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=bRVShsZjdwasFTEideiLLw&expected_price_source=share&expected_price_currency=krw&expected_price=369935&marker=834211",
-   "travel_start": "2027-02-10",
-   "travel_end": "2027-02-24",
-   "conditions": "트리니티항공 · 경유",
-   "usual": 409862,
-   "basis": "같은 달 다른 출발일 14일의 중간값",
-   "key": "flight:SEL-bangkok:roundtrip:02",
-   "dest": "bangkok",
-   "off": 9,
-   "foreign": false,
-   "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -597,35 +618,14 @@
    "travel_start": "2027-02-19",
    "travel_end": "2027-02-22",
    "conditions": "중국국제항공 · 경유",
-   "usual": 436001,
+   "usual": 432794,
    "basis": "같은 달 다른 출발일 12일의 중간값",
    "key": "flight:SEL-kualalumpur:roundtrip:02",
    "dest": "kualalumpur",
    "off": 11,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
-  },
-  {
-   "type": "flight",
-   "trip": "roundtrip",
-   "nights": 0,
-   "title": "서울 발리 왕복",
-   "route": "서울 → 발리",
-   "price": 391444,
-   "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL1604DPS23041?t=VN18078981001807974000001325ICNSGNDPS18084960001808583900001405DPSSGNICN_79a432dbf01063e03ce0188d4e4dd528_24678&search_date=01012027&expected_price_uuid=01a2d13c-3127-8031-61e8-262cf1f5c54b&static_fare_key=TY%7CP1_JW%7CH1%7CL1_1_23%7CCH1%7CR1%7CTBC1&itinerary_key=P_JL0MBmVhng-1d27USgmg&expected_price_source=share&expected_price_currency=krw&expected_price=391444&marker=834211",
-   "travel_start": "2027-04-16",
-   "travel_end": "2027-04-23",
-   "conditions": "베트남항공 · 경유",
-   "usual": 0,
-   "basis": "",
-   "key": "flight:SEL-bali:roundtrip:04",
-   "dest": "bali",
-   "off": null,
-   "foreign": false,
-   "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "package",
@@ -641,7 +641,7 @@
    "conditions": "이스타항공",
    "usual": 699000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP1100",
    "dest": "hongkong",
    "off": 42,
@@ -662,7 +662,7 @@
    "conditions": "트리니티항공",
    "usual": 899000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP5440",
    "dest": "macau",
    "off": 55,
@@ -683,7 +683,7 @@
    "conditions": "이스타항공",
    "usual": 749000,
    "basis": "같은 상품 다른 출발일 81일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP0005",
    "dest": "chiangmai",
    "off": 46,
@@ -709,7 +709,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -730,7 +730,7 @@
    "off": 25,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -744,7 +744,7 @@
    "travel_start": "2027-01-26",
    "travel_end": "2027-02-27",
    "conditions": "제주항공",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "flight:SEL-HKD:roundtrip:01",
    "dest": "hakodate",
    "usual": 0,
@@ -766,7 +766,7 @@
    "conditions": "에어서울 · 노옵션",
    "usual": 799000,
    "basis": "같은 상품 다른 출발일 86일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP6140",
    "dest": "danang",
    "off": 31,
@@ -787,7 +787,7 @@
    "conditions": "파라타항공 · 노옵션",
    "usual": 849000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP7579",
    "dest": "hanoi",
    "off": 35,
@@ -808,7 +808,7 @@
    "conditions": "트리니티항공",
    "usual": 829000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP0357",
    "dest": "vangvieng",
    "off": 31,
@@ -829,7 +829,7 @@
    "conditions": "에어부산 · 노옵션 · 노팁",
    "usual": 899000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP9523",
    "dest": "nhatrang",
    "off": 33,
@@ -855,7 +855,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "package",
@@ -871,7 +871,7 @@
    "conditions": "이스타항공 · 노쇼핑",
    "usual": 729000,
    "basis": "같은 상품 다른 출발일 85일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP2470",
    "dest": "",
    "off": 12,
@@ -892,7 +892,7 @@
    "conditions": "진에어",
    "usual": 849000,
    "basis": "같은 상품 다른 출발일 61일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP7454",
    "dest": "kotakinabalu",
    "off": 21,
@@ -913,7 +913,7 @@
    "conditions": "이스타항공 · 노쇼핑",
    "usual": 899000,
    "basis": "같은 상품 다른 출발일 83일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP130",
    "dest": "taipei",
    "off": 22,
@@ -934,7 +934,7 @@
    "conditions": "제주항공 · 노쇼핑 · 노옵션",
    "usual": 919000,
    "basis": "같은 상품 다른 출발일 83일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP4663",
    "dest": "bohol",
    "off": 23,
@@ -947,20 +947,20 @@
    "nights": 0,
    "title": "서울 이스탄불·카파도키아 왕복",
    "route": "서울 → 이스탄불·카파도키아",
-   "price": 747334,
+   "price": 738633,
    "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL1901IST27011?t=CZ18003498001800429000001680ICNCANIST18010599001801142100001010ISTCANICN_51587798192632808849d5704836e263_45982&search_date=29122026&expected_price_uuid=01a2c34a-37b8-8030-2d26-d9c752f9d7fc&static_fare_key=TY%7CP1%7CH1%7CL1_1_23%7CCH1%7CR1%7CTBC1&itinerary_key=lQFKpYQOXbA5FXxmgamDkg&expected_price_source=share&expected_price_currency=krw&expected_price=747334&marker=834211",
-   "travel_start": "2027-01-19",
-   "travel_end": "2027-01-27",
-   "conditions": "중국남방항공 · 경유",
-   "usual": 786828,
-   "basis": "같은 달 다른 출발일 13일의 중간값",
+   "url": "https://www.aviasales.com/search/SEL2801IST03021?t=T518011676001801201500000925ICNASBIST18016920001801765200000860ISTASBICN_8e11b31411b97bc3959e5cb08aaa3a69_46566&search_date=01012027&expected_price_uuid=01a2d30f-4d7a-8030-a614-36f358636cbf&static_fare_key=TY%7CP0%7CH1%7CL1_2_46%7CCH0%7CR0%7CTBC1&itinerary_key=dUVV7AKRANkVs9arMZSnVw&expected_price_source=share&expected_price_currency=krw&expected_price=738633&marker=834211",
+   "travel_start": "2027-01-28",
+   "travel_end": "2027-02-03",
+   "conditions": "투르크메니스탄항공 · 경유",
+   "usual": 789332,
+   "basis": "같은 달 다른 출발일 14일의 중간값",
    "key": "flight:SEL-istanbul:roundtrip:01",
    "dest": "istanbul",
-   "off": 5,
+   "off": 6,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "package",
@@ -976,7 +976,7 @@
    "conditions": "제주항공",
    "usual": 1099000,
    "basis": "같은 상품 다른 출발일 85일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP3375",
    "dest": "phuquoc",
    "off": 31,
@@ -1002,7 +1002,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -1023,7 +1023,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -1044,7 +1044,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "package",
@@ -1060,7 +1060,7 @@
    "conditions": "중국동방항공 · 노쇼핑 · 노옵션",
    "usual": 849000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:CPP3890",
    "dest": "shanghai",
    "off": 5,
@@ -1086,7 +1086,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -1107,7 +1107,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "package",
@@ -1123,7 +1123,7 @@
    "conditions": "에어부산",
    "usual": 949000,
    "basis": "같은 상품 다른 출발일 15일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:JPP953",
    "dest": "kagoshima",
    "off": 10,
@@ -1138,18 +1138,18 @@
    "route": "서울 → 뉴욕",
    "price": 866005,
    "seller": "Aviasales",
-   "url": "https://www.aviasales.com/search/SEL2001NYC31011?t=AA18004710001800520140001659ICNDFWCMHLGA18014262001801586700001835LGADFWICN_7a42ce22d7472d6e05ad011533313e28_54596&search_date=01012027&expected_price_uuid=01a2cf0d-26f4-8040-a9c4-fc650bd76481&static_fare_key=TY%7CP1%7CH0%7CL1_1_23%7CCH0%7CR0%7CTBC1&itinerary_key=SzCZKzTTfSf2dHft8IIxfA&expected_price_source=share&expected_price_currency=krw&expected_price=866005&marker=834211",
-   "travel_start": "2027-01-20",
-   "travel_end": "2027-01-31",
+   "url": "https://www.aviasales.com/search/SEL0103NYC15031?t=AA18039270001803942000001090ICNDFWLGA18051454201805301900001828LGADTWDFWICN_12449c809f065f7cc222ceba5f074844_54596&search_date=01012027&expected_price_uuid=01a2d1af-016f-8040-649b-84649f9fc017&static_fare_key=TY%7CP1%7CH0%7CL1_1_23%7CCH0%7CR0%7CTBC1&itinerary_key=yBxVM3E5YmAW11fRKBGQ3g&expected_price_source=share&expected_price_currency=krw&expected_price=866005&marker=834211",
+   "travel_start": "2027-03-01",
+   "travel_end": "2027-03-15",
    "conditions": "아메리칸항공 · 경유",
    "usual": 0,
    "basis": "",
-   "key": "flight:SEL-newyork:roundtrip:01",
+   "key": "flight:SEL-newyork:roundtrip:03",
    "dest": "newyork",
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "flight",
@@ -1170,7 +1170,7 @@
    "off": null,
    "foreign": false,
    "sale_end": "",
-   "seen": "2027-01-01T18:51:51.153Z"
+   "seen": "2027-01-02T00:43:37.075Z"
   },
   {
    "type": "package",
@@ -1186,7 +1186,7 @@
    "conditions": "이스타항공",
    "usual": 1349000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:JPP018",
    "dest": "sapporo",
    "off": 25,
@@ -1207,7 +1207,7 @@
    "conditions": "제주항공 · 노쇼핑",
    "usual": 1499000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP1146",
    "dest": "singapore",
    "off": 33,
@@ -1228,7 +1228,7 @@
    "conditions": "제주항공 · 노쇼핑 · 노옵션 · 노팁",
    "usual": 1349000,
    "basis": "같은 상품 다른 출발일 87일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP0848",
    "dest": "bali",
    "off": 22,
@@ -1249,7 +1249,7 @@
    "conditions": "트리니티항공 · 노쇼핑 · 노옵션 · 노팁",
    "usual": 2009000,
    "basis": "같은 상품 다른 출발일 42일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:APP0075",
    "dest": "yogyakarta",
    "off": 13,
@@ -1270,7 +1270,7 @@
    "conditions": "스리랑카항공 · 노쇼핑 · 노옵션 · 노팁",
    "usual": 4290000,
    "basis": "같은 상품 다른 출발일 14일의 중간값",
-   "seen": "2027-01-01T18:51:51.153Z",
+   "seen": "2027-01-02T00:43:37.075Z",
    "key": "package:참좋은여행:MPP123",
    "dest": "",
    "off": 4,
